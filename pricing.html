@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dust Busters - Services &amp; Pricing</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "inverse-surface": "#1A3766",
+                      "outline-variant": "#E7EAF0",
+                      "surface-container-lowest": "#FFFFFF",
+                      "surface": "#FAF8F4",
+                      "on-tertiary-container": "#0D9B57",
+                      "on-primary-fixed-variant": "#14335E",
+                      "on-error-container": "#93000a",
+                      "on-primary": "#ffffff",
+                      "on-error": "#ffffff",
+                      "surface-variant": "#E7EAF0",
+                      "inverse-primary": "#9FC0EE",
+                      "tertiary-fixed": "#0D9B57",
+                      "error": "#ba1a1a",
+                      "on-background": "#2F2F2F",
+                      "surface-container": "#F1EDE4",
+                      "surface-dim": "#ECE7DD",
+                      "surface-bright": "#FAF8F4",
+                      "background": "#FAF8F4",
+                      "secondary-fixed": "#EAF3FE",
+                      "secondary": "#4A90E2",
+                      "secondary-container": "#4A90E2",
+                      "on-tertiary": "#ffffff",
+                      "tertiary": "#0D9B57",
+                      "primary-fixed": "#E4EDFB",
+                      "tertiary-fixed-dim": "#7FD1AC",
+                      "on-tertiary-fixed-variant": "#0A7A45",
+                      "surface-container-high": "#ECE7DC",
+                      "inverse-on-surface": "#F5F5F0",
+                      "surface-tint": "#234A8A",
+                      "on-surface-variant": "#666666",
+                      "on-tertiary-fixed": "#ffffff",
+                      "surface-container-highest": "#DCE3EC",
+                      "error-container": "#ffdad6",
+                      "on-primary-fixed": "#234A8A",
+                      "secondary-fixed-dim": "#A9CDF3",
+                      "outline": "#666666",
+                      "surface-container-low": "#F6F3ED",
+                      "tertiary-container": "#F5C542",
+                      "primary-container": "#E4EDFB",
+                      "on-secondary-fixed-variant": "#2E62A8",
+                      "on-surface": "#2F2F2F",
+                      "on-secondary-fixed": "#234A8A",
+                      "on-secondary-container": "#ffffff",
+                      "on-primary-container": "#234A8A",
+                      "primary": "#234A8A",
+                      "on-secondary": "#ffffff",
+                      "primary-fixed-dim": "#B7CDEF"
+              },
+              "borderRadius": {
+                      "DEFAULT": "1rem",
+                      "lg": "1rem",
+                      "xl": "1.25rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "margin-mobile": "16px",
+                      "base": "8px",
+                      "gutter": "24px",
+                      "margin-desktop": "64px",
+                      "section-gap": "80px"
+              },
+              "fontFamily": {
+                      "headline-xl": [
+                              "Roboto"
+                      ],
+                      "label-sm": [
+                              "Roboto"
+                      ],
+                      "headline-lg-mobile": [
+                              "Roboto"
+                      ],
+                      "body-lg": [
+                              "Roboto"
+                      ],
+                      "body-md": [
+                              "Roboto"
+                      ],
+                      "headline-lg": [
+                              "Roboto"
+                      ],
+                      "price-display": [
+                              "Roboto"
+                      ]
+              },
+              "fontSize": {
+                      "headline-xl": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.1",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "label-sm": [
+                              "12px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "1.6",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "1.5",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "price-display": [
+                              "24px",
+                              {
+                                      "lineHeight": "1.0",
+                                      "fontWeight": "700"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .premium-shadow:hover {
+            box-shadow: 0 10px 20px -5px rgba(0, 0, 0, 0.04);
+            transform: translateY(-2px);
+        }
+      </style>
+</head>
+<body class="bg-background text-on-surface font-body-md antialiased pt-24">
+<!-- TopNavBar -->
+<nav class="bg-surface dark:bg-inverse-surface fixed top-0 w-full z-50 border-b border-outline-variant dark:border-outline">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-7xl mx-auto">
+<div class="font-headline-lg text-headline-lg font-bold text-primary dark:text-inverse-primary tracking-tight">
+                Dust Busters
+            </div>
+<div class="hidden md:flex items-center space-x-8">
+<a class="text-on-surface-variant dark:text-on-primary-container font-body-md text-body-md hover:text-secondary transition-colors duration-200" href="index.html">Services</a>
+<a class="text-secondary font-bold border-b-2 border-secondary pb-1 font-body-md text-body-md hover:text-secondary transition-colors duration-200" href="pricing.html">Pricing</a>
+<a class="text-on-surface-variant dark:text-on-primary-container font-body-md text-body-md hover:text-secondary transition-colors duration-200" href="index.html#about">About Us</a>
+</div>
+<div class="flex items-center space-x-4">
+<a class="hidden md:block bg-primary text-on-primary px-6 py-2 rounded-DEFAULT font-body-md text-body-md hover:scale-95 transition-transform duration-200" href="booking.html">
+                    Book Now
+                </a>
+<button aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle menu" class="md:hidden text-primary dark:text-inverse-primary" id="mobile-menu-button">
+<span class="material-symbols-outlined text-2xl">menu</span>
+</button>
+</div>
+</div>
+<div class="hidden md:hidden flex-col gap-1 px-margin-mobile pb-4 border-t border-outline-variant dark:border-outline" id="mobile-menu">
+<a class="py-3 text-on-surface-variant dark:text-on-primary-container hover:text-secondary transition-colors duration-200" href="index.html">Services</a>
+<a class="py-3 text-on-surface-variant dark:text-on-primary-container hover:text-secondary transition-colors duration-200" href="pricing.html">Pricing</a>
+<a class="py-3 text-on-surface-variant dark:text-on-primary-container hover:text-secondary transition-colors duration-200" href="index.html#about">About Us</a>
+<a class="mt-2 bg-primary text-on-primary text-center font-body-md text-body-md px-6 py-2 rounded-DEFAULT" href="booking.html">Book Now</a>
+</div>
+</nav>
+<script>
+    (() => {
+        const btn = document.getElementById('mobile-menu-button');
+        const menu = document.getElementById('mobile-menu');
+        if (!btn || !menu) return;
+        btn.addEventListener('click', () => {
+            const isOpen = menu.classList.toggle('flex');
+            menu.classList.toggle('hidden');
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+    })();
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const oneTimeBtn = document.getElementById('freq-onetime');
+        const weeklyBtn = document.getElementById('freq-weekly');
+        const priceEls = document.querySelectorAll('.price-value');
+        if (!oneTimeBtn || !weeklyBtn) return;
+
+        const activeClasses = ['bg-secondary', 'text-on-secondary', 'shadow-sm'];
+        const inactiveClasses = ['bg-surface-container', 'text-on-surface-variant', 'border', 'border-outline-variant', 'hover:bg-surface-variant'];
+
+        function setActive(activeBtn, inactiveBtn) {
+            inactiveClasses.forEach(c => activeBtn.classList.remove(c));
+            activeClasses.forEach(c => activeBtn.classList.add(c));
+            activeClasses.forEach(c => inactiveBtn.classList.remove(c));
+            inactiveClasses.forEach(c => inactiveBtn.classList.add(c));
+        }
+
+        function formatPrice(n) {
+            return Math.round(n).toLocaleString('en-US');
+        }
+
+        oneTimeBtn.addEventListener('click', () => {
+            setActive(oneTimeBtn, weeklyBtn);
+            priceEls.forEach(el => {
+                el.textContent = formatPrice(Number(el.dataset.base));
+            });
+        });
+
+        weeklyBtn.addEventListener('click', () => {
+            setActive(weeklyBtn, oneTimeBtn);
+            priceEls.forEach(el => {
+                el.textContent = formatPrice(Number(el.dataset.base) * 0.9);
+            });
+        });
+    });
+</script>
+<!-- Header Section -->
+<header class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop pt-16 pb-12">
+<div class="max-w-2xl">
+<h1 class="font-headline-xl text-headline-xl text-primary mb-6">Clear, Transparent Pricing.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-8 max-w-lg">
+                    Professional grade cleaning services tailored to your space. No hidden fees, just reliable, spotless results you can bank on.
+                </p>
+<div class="flex flex-wrap gap-4 items-center">
+<div class="flex items-center text-on-primary-fixed font-label-sm text-label-sm bg-primary-fixed px-3 py-1.5 rounded-full">
+<span class="material-symbols-outlined text-[16px] mr-1">verified_user</span> Satisfaction Guaranteed
+                    </div>
+<div class="flex items-center text-on-primary-fixed font-label-sm text-label-sm bg-primary-fixed px-3 py-1.5 rounded-full">
+<span class="material-symbols-outlined text-[16px] mr-1">local_shipping</span> No Extra Transport Charges
+                    </div>
+</div>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop pb-section-gap">
+<!-- Standard House Cleaning Rates Grid -->
+<section class="mb-section-gap">
+<div class="mb-10 flex flex-col md:flex-row md:items-end justify-between">
+<div>
+<h2 class="font-headline-lg text-headline-lg md:text-headline-lg-mobile text-primary mb-2">Standard Cleaning Rates</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Flat-rate pricing based on your home size.</p>
+</div>
+<div class="mt-4 md:mt-0 flex gap-2">
+<button class="px-4 py-2 bg-secondary text-on-secondary rounded-DEFAULT font-label-sm text-label-sm shadow-sm flex items-center gap-2" id="freq-onetime">
+<span class="material-symbols-outlined text-[16px]">check</span> One-Time
+                    </button>
+<button class="px-4 py-2 bg-surface-container text-on-surface-variant border border-outline-variant rounded-DEFAULT font-label-sm text-label-sm hover:bg-surface-variant transition-colors" id="freq-weekly">
+                        Weekly (-10%)
+                    </button>
+</div>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+<!-- Bedsitter -->
+<div class="bg-surface-container-lowest border border-surface-variant p-6 rounded-xl premium-shadow transition-all duration-300 relative group overflow-hidden flex flex-col justify-between h-full">
+<div>
+<div class="h-10 w-10 bg-primary-fixed rounded-lg flex items-center justify-center text-primary mb-4">
+<span class="material-symbols-outlined">chair</span>
+</div>
+<h3 class="font-body-lg text-body-lg font-semibold text-primary mb-1">Bedsitter / Studio</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-6 uppercase tracking-wider">Base Rate</p>
+</div>
+<div>
+<div class="font-price-display text-price-display text-primary mb-6 flex items-baseline">
+<span class="text-sm font-normal text-outline mr-1">KES</span><span class="price-value" data-base="2500">2,500</span>
+                        </div>
+<a class="w-full py-2.5 bg-surface border border-primary text-primary rounded-DEFAULT font-label-sm text-label-sm hover:bg-primary hover:text-on-primary transition-colors block text-center" href="booking.html">
+                            Select Plan
+                        </a>
+</div>
+</div>
+<!-- 1 Bedroom -->
+<div class="bg-surface-container-lowest border border-surface-variant p-6 rounded-xl premium-shadow transition-all duration-300 relative group overflow-hidden flex flex-col justify-between h-full">
+<div>
+<div class="h-10 w-10 bg-primary-fixed rounded-lg flex items-center justify-center text-primary mb-4">
+<span class="material-symbols-outlined">bed</span>
+</div>
+<h3 class="font-body-lg text-body-lg font-semibold text-primary mb-1">1 Bedroom</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-6 uppercase tracking-wider">Base Rate</p>
+</div>
+<div>
+<div class="font-price-display text-price-display text-primary mb-6 flex items-baseline">
+<span class="text-sm font-normal text-outline mr-1">KES</span><span class="price-value" data-base="3000">3,000</span>
+                        </div>
+<a class="w-full py-2.5 bg-surface border border-primary text-primary rounded-DEFAULT font-label-sm text-label-sm hover:bg-primary hover:text-on-primary transition-colors block text-center" href="booking.html">
+                            Select Plan
+                        </a>
+</div>
+</div>
+<!-- 2 Bedroom (Highlighted) -->
+<div class="bg-primary border border-primary p-6 rounded-xl premium-shadow transition-all duration-300 relative group overflow-hidden flex flex-col justify-between h-full shadow-lg">
+<div class="absolute top-0 right-0 bg-secondary text-on-secondary text-[10px] font-bold px-3 py-1 rounded-bl-lg uppercase tracking-wider">
+                        Most Popular
+                    </div>
+<div>
+<div class="h-10 w-10 bg-surface-container-lowest/10 rounded-lg flex items-center justify-center text-on-primary mb-4">
+<span class="material-symbols-outlined">bed</span>
+</div>
+<h3 class="font-body-lg text-body-lg font-semibold text-on-primary mb-1">2 Bedroom</h3>
+<p class="font-label-sm text-label-sm text-inverse-primary mb-6 uppercase tracking-wider">Base Rate</p>
+</div>
+<div>
+<div class="font-price-display text-price-display text-on-primary mb-6 flex items-baseline">
+<span class="text-sm font-normal text-inverse-primary mr-1">KES</span><span class="price-value" data-base="4000">4,000</span>
+                        </div>
+<a class="w-full py-2.5 bg-on-primary text-primary border border-transparent rounded-DEFAULT font-label-sm text-label-sm hover:bg-surface-variant transition-colors shadow-sm block text-center" href="booking.html">
+                            Select Plan
+                        </a>
+</div>
+</div>
+<!-- 3 Bedroom -->
+<div class="bg-surface-container-lowest border border-surface-variant p-6 rounded-xl premium-shadow transition-all duration-300 relative group overflow-hidden flex flex-col justify-between h-full">
+<div>
+<div class="h-10 w-10 bg-primary-fixed rounded-lg flex items-center justify-center text-primary mb-4">
+<span class="material-symbols-outlined">meeting_room</span>
+</div>
+<h3 class="font-body-lg text-body-lg font-semibold text-primary mb-1">3 Bedroom</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant mb-6 uppercase tracking-wider">Base Rate</p>
+</div>
+<div>
+<div class="font-price-display text-price-display text-primary mb-6 flex items-baseline">
+<span class="text-sm font-normal text-outline mr-1">KES</span><span class="price-value" data-base="5500">5,500</span>
+                        </div>
+<a class="w-full py-2.5 bg-surface border border-primary text-primary rounded-DEFAULT font-label-sm text-label-sm hover:bg-primary hover:text-on-primary transition-colors block text-center" href="booking.html">
+                            Select Plan
+                        </a>
+</div>
+</div>
+</div>
+<!-- 4+ Bedroom Callout -->
+<div class="mt-6 bg-surface-container border border-surface-variant rounded-xl p-6 flex flex-col md:flex-row items-center justify-between">
+<div class="flex items-center mb-4 md:mb-0">
+<div class="h-12 w-12 bg-surface-container-lowest rounded-full flex items-center justify-center text-primary mr-4 border border-outline-variant">
+<span class="material-symbols-outlined">home_work</span>
+</div>
+<div>
+<h4 class="font-body-lg text-body-lg font-semibold text-primary">4+ Bedrooms / Villas</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Customized teams for large properties.</p>
+</div>
+</div>
+<a class="px-6 py-3 bg-[#22C55E] text-white rounded-DEFAULT font-label-sm text-label-sm shadow-sm flex items-center gap-2 hover:bg-opacity-90 transition-all w-full md:w-auto justify-center" href="https://wa.me/254747802104" rel="noopener noreferrer" target="_blank">
+<span class="material-symbols-outlined text-[18px]">chat</span> Chat on WhatsApp
+                </a>
+</div>
+</section>
+<!-- Specialized Cleaning Table -->
+<section>
+<div class="mb-8">
+<h2 class="font-headline-lg text-headline-lg md:text-headline-lg-mobile text-primary mb-2">Specialized Services</h2>
+<p class="font-body-md text-body-md text-on-surface-variant">Targeted deep cleaning for specific areas or occasions.</p>
+</div>
+<div class="bg-surface-container-lowest border border-surface-variant rounded-xl overflow-hidden shadow-sm">
+<!-- Header -->
+<div class="grid grid-cols-12 gap-4 px-6 py-4 border-b border-surface-variant bg-surface-container-low text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">
+<div class="col-span-8 md:col-span-6">Service Type</div>
+<div class="col-span-4 md:col-span-4 text-right md:text-left">Pricing</div>
+<div class="col-span-12 md:col-span-2 hidden md:block text-right">Action</div>
+</div>
+<!-- Row 1 -->
+<div class="grid grid-cols-12 gap-4 px-6 py-5 border-b border-surface-variant items-center hover:bg-surface-container-low transition-colors">
+<div class="col-span-8 md:col-span-6 flex items-center">
+<span class="material-symbols-outlined text-outline mr-3 hidden sm:block">countertops</span>
+<div>
+<div class="font-body-md text-body-md font-semibold text-primary">Kitchen &amp; Bathroom Deep Clean</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1 hidden sm:block">Intensive scrubbing, degreasing, and sanitization.</div>
+</div>
+</div>
+<div class="col-span-4 md:col-span-4 flex items-center justify-end md:justify-start font-price-display text-[18px] text-primary">
+<span class="text-xs font-normal text-outline mr-1">KES</span>2,000
+                    </div>
+<div class="col-span-12 md:col-span-2 mt-4 md:mt-0 flex justify-end">
+<a class="w-full md:w-auto px-4 py-1.5 border border-primary text-primary rounded-DEFAULT font-label-sm text-label-sm hover:bg-primary hover:text-on-primary transition-colors text-center block" href="booking.html">
+                            Add
+                        </a>
+</div>
+</div>
+<!-- Row 2 -->
+<div class="grid grid-cols-12 gap-4 px-6 py-5 border-b border-surface-variant items-center hover:bg-surface-container-low transition-colors">
+<div class="col-span-8 md:col-span-6 flex items-center">
+<span class="material-symbols-outlined text-outline mr-3 hidden sm:block">local_shipping</span>
+<div>
+<div class="font-body-md text-body-md font-semibold text-primary">Move-in / Move-out</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1 hidden sm:block">Comprehensive cleaning for empty spaces.</div>
+</div>
+</div>
+<div class="col-span-4 md:col-span-4 flex items-center justify-end md:justify-start font-price-display text-[18px] text-primary">
+<span class="text-xs font-normal text-outline mr-1">From KES</span>6,000
+                    </div>
+<div class="col-span-12 md:col-span-2 mt-4 md:mt-0 flex justify-end">
+<a class="w-full md:w-auto px-4 py-1.5 border border-primary text-primary rounded-DEFAULT font-label-sm text-label-sm hover:bg-primary hover:text-on-primary transition-colors text-center block" href="https://wa.me/254747802104?text=Hi%2C%20I%27d%20like%20a%20quote%20for%20Move-in%20%2F%20Move-out%20cleaning." rel="noopener noreferrer" target="_blank">
+                            Quote
+                        </a>
+</div>
+</div>
+<!-- Row 3 -->
+<div class="grid grid-cols-12 gap-4 px-6 py-5 border-b border-surface-variant items-center hover:bg-surface-container-low transition-colors">
+<div class="col-span-8 md:col-span-6 flex items-center">
+<span class="material-symbols-outlined text-outline mr-3 hidden sm:block">window</span>
+<div>
+<div class="font-body-md text-body-md font-semibold text-primary">Window Cleaning</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1 hidden sm:block">Interior and exterior (reachable) glass cleaning.</div>
+</div>
+</div>
+<div class="col-span-4 md:col-span-4 flex items-center justify-end md:justify-start font-price-display text-[18px] text-primary">
+<span class="text-xs font-normal text-outline mr-1">KES</span>350 <span class="text-xs font-normal text-outline ml-1">/ window</span>
+</div>
+<div class="col-span-12 md:col-span-2 mt-4 md:mt-0 flex justify-end">
+<a class="w-full md:w-auto px-4 py-1.5 border border-primary text-primary rounded-DEFAULT font-label-sm text-label-sm hover:bg-primary hover:text-on-primary transition-colors text-center block" href="booking.html">
+                            Add
+                        </a>
+</div>
+</div>
+<!-- Row 4 -->
+<div class="grid grid-cols-12 gap-4 px-6 py-5 border-b border-surface-variant items-center hover:bg-surface-container-low transition-colors">
+<div class="col-span-8 md:col-span-6 flex items-center">
+<span class="material-symbols-outlined text-outline mr-3 hidden sm:block">mop</span>
+<div>
+<div class="font-body-md text-body-md font-semibold text-primary">Mop &amp; Sweep Floor Care</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1 hidden sm:block">Routine floor mopping and sweeping upkeep.</div>
+</div>
+</div>
+<div class="col-span-4 md:col-span-4 flex items-center justify-end md:justify-start font-price-display text-[18px] text-primary">
+<span class="text-xs font-normal text-outline mr-1">KES</span>2,500
+                    </div>
+<div class="col-span-12 md:col-span-2 mt-4 md:mt-0 flex justify-end">
+<a class="w-full md:w-auto px-4 py-1.5 border border-primary text-primary rounded-DEFAULT font-label-sm text-label-sm hover:bg-primary hover:text-on-primary transition-colors text-center block" href="booking.html">
+                            Add
+                        </a>
+</div>
+</div>
+<!-- Row 5 -->
+<div class="grid grid-cols-12 gap-4 px-6 py-5 items-center hover:bg-surface-container-low transition-colors">
+<div class="col-span-8 md:col-span-6 flex items-center">
+<span class="material-symbols-outlined text-outline mr-3 hidden sm:block">business_center</span>
+<div>
+<div class="font-body-md text-body-md font-semibold text-primary">Office Cleaning</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant mt-1 hidden sm:block">Workspace cleaning for offices and commercial spaces.</div>
+</div>
+</div>
+<div class="col-span-4 md:col-span-4 flex items-center justify-end md:justify-start font-price-display text-[18px] text-primary">
+<span class="text-xs font-normal text-outline mr-1">From KES</span>5,000
+                    </div>
+<div class="col-span-12 md:col-span-2 mt-4 md:mt-0 flex justify-end">
+<a class="w-full md:w-auto px-4 py-1.5 border border-primary text-primary rounded-DEFAULT font-label-sm text-label-sm hover:bg-primary hover:text-on-primary transition-colors text-center block" href="https://wa.me/254747802104?text=Hi%2C%20I%27d%20like%20a%20quote%20for%20Office%20Cleaning." rel="noopener noreferrer" target="_blank">
+                            Quote
+                        </a>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-inverse-surface dark:bg-surface-container-highest w-full py-section-gap px-margin-desktop">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-7xl mx-auto">
+<div class="col-span-1 md:col-span-2">
+<div class="font-headline-lg text-headline-lg text-surface mb-4">
+                    Dust Busters
+                </div>
+<p class="font-body-md text-body-md text-outline-variant max-w-sm">
+                    © 2024 Dust Busters. All rights reserved. Professional Cleaning Services.
+                </p>
+<p class="font-label-sm text-label-sm text-outline-variant mt-2">
+                    Website developed by Codzure Solutions
+                </p>
+</div>
+<div class="flex flex-col space-y-3">
+<a class="font-body-md text-body-md text-surface-bright hover:text-surface-container-lowest transition-colors" href="index.html">Services</a>
+<a class="font-body-md text-body-md text-outline-variant hover:text-surface-container-lowest transition-colors" href="pricing.html">Pricing</a>
+<a class="font-body-md text-body-md text-outline-variant hover:text-surface-container-lowest transition-colors" href="#">Terms of Service</a>
+</div>
+<div class="flex flex-col space-y-3">
+<a class="font-body-md text-body-md text-outline-variant hover:text-surface-container-lowest transition-colors" href="#">Privacy Policy</a>
+<a class="font-body-md text-body-md text-outline-variant hover:text-surface-container-lowest transition-colors" href="#">Instagram</a>
+<a class="font-body-md text-body-md text-outline-variant hover:text-surface-container-lowest transition-colors" href="#">Facebook</a>
+</div>
+</div>
+</footer>
+</body></html>

@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+
+<html lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Dust Busters - Booking &amp; Contact</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@100..900&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "inverse-surface": "#1A3766",
+                    "outline-variant": "#E7EAF0",
+                    "surface-container-lowest": "#FFFFFF",
+                    "surface": "#FAF8F4",
+                    "on-tertiary-container": "#0D9B57",
+                    "on-primary-fixed-variant": "#14335E",
+                    "on-error-container": "#93000a",
+                    "on-primary": "#ffffff",
+                    "on-error": "#ffffff",
+                    "surface-variant": "#E7EAF0",
+                    "inverse-primary": "#9FC0EE",
+                    "tertiary-fixed": "#0D9B57",
+                    "error": "#ba1a1a",
+                    "on-background": "#2F2F2F",
+                    "surface-container": "#F1EDE4",
+                    "surface-dim": "#ECE7DD",
+                    "surface-bright": "#FAF8F4",
+                    "background": "#FAF8F4",
+                    "secondary-fixed": "#EAF3FE",
+                    "secondary": "#4A90E2",
+                    "secondary-container": "#4A90E2",
+                    "on-tertiary": "#ffffff",
+                    "tertiary": "#0D9B57",
+                    "primary-fixed": "#E4EDFB",
+                    "tertiary-fixed-dim": "#7FD1AC",
+                    "on-tertiary-fixed-variant": "#0A7A45",
+                    "surface-container-high": "#ECE7DC",
+                    "inverse-on-surface": "#F5F5F0",
+                    "surface-tint": "#234A8A",
+                    "on-surface-variant": "#666666",
+                    "on-tertiary-fixed": "#ffffff",
+                    "surface-container-highest": "#DCE3EC",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed": "#234A8A",
+                    "secondary-fixed-dim": "#A9CDF3",
+                    "outline": "#666666",
+                    "surface-container-low": "#F6F3ED",
+                    "tertiary-container": "#F5C542",
+                    "primary-container": "#E4EDFB",
+                    "on-secondary-fixed-variant": "#2E62A8",
+                    "on-surface": "#2F2F2F",
+                    "on-secondary-fixed": "#234A8A",
+                    "on-secondary-container": "#ffffff",
+                    "on-primary-container": "#234A8A",
+                    "primary": "#234A8A",
+                    "on-secondary": "#ffffff",
+                    "primary-fixed-dim": "#B7CDEF"
+            },
+            "borderRadius": {
+                    "DEFAULT": "1rem",
+                    "lg": "1rem",
+                    "xl": "1.25rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "margin-mobile": "16px",
+                    "base": "8px",
+                    "gutter": "24px",
+                    "margin-desktop": "64px",
+                    "section-gap": "80px"
+            },
+            "fontFamily": {
+                    "headline-xl": [
+                            "Roboto"
+                    ],
+                    "label-sm": [
+                            "Roboto"
+                    ],
+                    "headline-lg-mobile": [
+                            "Roboto"
+                    ],
+                    "body-lg": [
+                            "Roboto"
+                    ],
+                    "body-md": [
+                            "Roboto"
+                    ],
+                    "headline-lg": [
+                            "Roboto"
+                    ],
+                    "price-display": [
+                            "Roboto"
+                    ]
+            },
+            "fontSize": {
+                    "headline-xl": [
+                            "48px",
+                            {
+                                    "lineHeight": "1.1",
+                                    "letterSpacing": "-0.02em",
+                                    "fontWeight": "700"
+                            }
+                    ],
+                    "label-sm": [
+                            "12px",
+                            {
+                                    "lineHeight": "1.0",
+                                    "letterSpacing": "0.05em",
+                                    "fontWeight": "500"
+                            }
+                    ],
+                    "headline-lg-mobile": [
+                            "24px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "body-lg": [
+                            "18px",
+                            {
+                                    "lineHeight": "1.6",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "body-md": [
+                            "16px",
+                            {
+                                    "lineHeight": "1.5",
+                                    "fontWeight": "400"
+                            }
+                    ],
+                    "headline-lg": [
+                            "32px",
+                            {
+                                    "lineHeight": "1.2",
+                                    "fontWeight": "600"
+                            }
+                    ],
+                    "price-display": [
+                            "24px",
+                            {
+                                    "lineHeight": "1.0",
+                                    "fontWeight": "700"
+                            }
+                    ]
+            }
+          }
+        }
+      }
+    </script>
+<style>
+        body {
+            background-color: #FAF8F4;
+            color: #2F2F2F;
+        }
+        .material-symbols-outlined {
+          font-variation-settings:
+          'FILL' 0,
+          'wght' 400,
+          'GRAD' 0,
+          'opsz' 24
+        }
+    </style>
+</head>
+<body class="antialiased min-h-screen flex flex-col pt-20">
+<!-- TopNavBar -->
+<nav class="fixed top-0 w-full z-50 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline">
+<div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-7xl mx-auto">
+<div class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg font-bold text-primary dark:text-inverse-primary">
+                Dust Busters
+            </div>
+<div class="hidden md:flex space-x-8 font-body-md text-body-md text-on-surface-variant dark:text-on-primary-container">
+<a class="hover:text-secondary transition-colors duration-200" href="index.html">Services</a>
+<a class="hover:text-secondary transition-colors duration-200" href="pricing.html">Pricing</a>
+<a class="hover:text-secondary transition-colors duration-200" href="index.html#about">About Us</a>
+</div>
+<div class="flex items-center space-x-4">
+<a class="font-body-md text-body-md bg-primary text-on-primary px-6 py-2 rounded-full hover:bg-surface-tint transition-colors hidden md:block" href="booking.html">
+                    Book Now
+                </a>
+<button aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle menu" class="md:hidden text-primary dark:text-inverse-primary" id="mobile-menu-button">
+<span class="material-symbols-outlined text-2xl">menu</span>
+</button>
+</div>
+</div>
+<div class="hidden md:hidden flex-col gap-1 px-margin-mobile pb-4 border-t border-outline-variant dark:border-outline" id="mobile-menu">
+<a class="py-3 text-on-surface-variant dark:text-on-primary-container hover:text-secondary transition-colors duration-200" href="index.html">Services</a>
+<a class="py-3 text-on-surface-variant dark:text-on-primary-container hover:text-secondary transition-colors duration-200" href="pricing.html">Pricing</a>
+<a class="py-3 text-on-surface-variant dark:text-on-primary-container hover:text-secondary transition-colors duration-200" href="index.html#about">About Us</a>
+<a class="mt-2 bg-primary text-on-primary text-center font-body-md text-body-md px-6 py-2 rounded-full" href="booking.html">Book Now</a>
+</div>
+</nav>
+<script>
+    (() => {
+        const btn = document.getElementById('mobile-menu-button');
+        const menu = document.getElementById('mobile-menu');
+        if (!btn || !menu) return;
+        btn.addEventListener('click', () => {
+            const isOpen = menu.classList.toggle('flex');
+            menu.classList.toggle('hidden');
+            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+    })();
+</script>
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const confirmBtn = document.getElementById('confirm-booking-btn');
+        if (!confirmBtn) return;
+        confirmBtn.addEventListener('click', () => {
+            const name = document.getElementById('booking-name').value.trim();
+            const phone = document.getElementById('booking-phone').value.trim();
+            const area = document.getElementById('booking-area').value.trim();
+            const frequency = document.querySelector('input[name="frequency"]:checked')?.value || 'One-Time';
+            const serviceType = document.querySelector('input[name="service_type"]:checked')?.value || 'Standard Clean';
+
+            if (!name || !phone) {
+                alert('Please enter your name and phone number so we can confirm your booking.');
+                return;
+            }
+
+            const lines = [
+                'Hi, I would like to book a cleaning:',
+                `Name: ${name}`,
+                `Phone: ${phone}`,
+                area ? `Area: ${area}` : null,
+                `Frequency: ${frequency}`,
+                `Service: ${serviceType}`
+            ].filter(Boolean);
+
+            const message = encodeURIComponent(lines.join('\n'));
+            window.open(`https://wa.me/254747802104?text=${message}`, '_blank', 'noopener,noreferrer');
+        });
+    });
+</script>
+<!-- Main Content -->
+<main class="flex-grow flex flex-col items-center py-section-gap px-margin-mobile md:px-margin-desktop">
+<div class="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter">
+<!-- Header Section -->
+<div class="lg:col-span-12 mb-8 text-center md:text-left">
+<h1 class="font-headline-xl text-headline-xl text-primary mb-4">Book Your Clean</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Professional, high-trust cleaning services tailored to your schedule. Efficient, transparent, and reliable.</p>
+</div>
+<!-- Booking Form -->
+<div class="lg:col-span-8">
+<div class="bg-surface-container-lowest rounded-xl border border-surface-container-highest p-6 md:p-8 shadow-sm">
+<form class="space-y-8">
+<!-- Contact Details -->
+<div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-4 border-b border-surface-container-highest pb-2">Contact Details</h2>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase tracking-wider">Full Name</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-3 font-body-md text-on-surface focus:ring-2 focus:ring-secondary focus:border-secondary transition-all" id="booking-name" placeholder="Jane Doe" type="text"/>
+</div>
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase tracking-wider">Phone Number</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-3 font-body-md text-on-surface focus:ring-2 focus:ring-secondary focus:border-secondary transition-all" id="booking-phone" placeholder="07XX XXX XXX" type="tel"/>
+</div>
+<div class="md:col-span-2">
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase tracking-wider">Service Area / Estate</label>
+<input class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-3 font-body-md text-on-surface focus:ring-2 focus:ring-secondary focus:border-secondary transition-all" id="booking-area" placeholder="e.g., Kilimani, Westlands" type="text"/>
+</div>
+</div>
+</div>
+<!-- Service Details -->
+<div>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-4 border-b border-surface-container-highest pb-2">Service Selection</h2>
+<!-- Frequency Chips -->
+<div class="mb-6">
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-3 uppercase tracking-wider">Cleaning Frequency</label>
+<div class="flex flex-wrap gap-3">
+<label class="cursor-pointer">
+<input checked="" class="peer sr-only" name="frequency" type="radio" value="One-Time"/>
+<div class="px-5 py-2.5 rounded-full border border-outline-variant bg-surface-container text-on-surface-variant font-body-md peer-checked:bg-secondary peer-checked:text-on-secondary peer-checked:border-secondary transition-all flex items-center gap-2">
+                                            One-Time
+                                        </div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="frequency" type="radio" value="Weekly"/>
+<div class="px-5 py-2.5 rounded-full border border-outline-variant bg-surface-container text-on-surface-variant font-body-md peer-checked:bg-secondary peer-checked:text-on-secondary peer-checked:border-secondary transition-all flex items-center gap-2">
+                                            Weekly
+                                        </div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="frequency" type="radio" value="Bi-Weekly"/>
+<div class="px-5 py-2.5 rounded-full border border-outline-variant bg-surface-container text-on-surface-variant font-body-md peer-checked:bg-secondary peer-checked:text-on-secondary peer-checked:border-secondary transition-all flex items-center gap-2">
+                                            Bi-Weekly
+                                        </div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="frequency" type="radio" value="Monthly"/>
+<div class="px-5 py-2.5 rounded-full border border-outline-variant bg-surface-container text-on-surface-variant font-body-md peer-checked:bg-secondary peer-checked:text-on-secondary peer-checked:border-secondary transition-all flex items-center gap-2">
+                                            Monthly
+                                        </div>
+</label>
+</div>
+</div>
+<!-- Service Type -->
+<div>
+<label class="block font-label-sm text-label-sm text-on-surface-variant mb-3 uppercase tracking-wider">Service Type</label>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<label class="cursor-pointer">
+<input checked="" class="peer sr-only" name="service_type" type="radio" value="Standard Clean"/>
+<div class="p-4 rounded-xl border border-outline-variant bg-surface-container-lowest peer-checked:border-secondary peer-checked:ring-1 peer-checked:ring-secondary transition-all">
+<div class="flex justify-between items-center mb-2">
+<span class="font-body-md font-semibold text-primary">Standard Clean</span>
+<span class="material-symbols-outlined text-outline-variant peer-checked:text-secondary">cleaning_services</span>
+</div>
+<p class="font-body-md text-sm text-on-surface-variant">Regular upkeep and general cleaning.</p>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="service_type" type="radio" value="Deep Clean"/>
+<div class="p-4 rounded-xl border border-outline-variant bg-surface-container-lowest peer-checked:border-secondary peer-checked:ring-1 peer-checked:ring-secondary transition-all">
+<div class="flex justify-between items-center mb-2">
+<span class="font-body-md font-semibold text-primary">Deep Clean</span>
+<span class="material-symbols-outlined text-outline-variant peer-checked:text-secondary">mop</span>
+</div>
+<p class="font-body-md text-sm text-on-surface-variant">Thorough top-to-bottom cleaning.</p>
+</div>
+</label>
+</div>
+</div>
+</div>
+<!-- Submit -->
+<div class="pt-6">
+<button class="w-full bg-primary text-on-primary font-body-lg text-body-lg font-semibold py-4 rounded-xl hover:bg-surface-tint transition-colors flex justify-center items-center gap-2" id="confirm-booking-btn" type="button">
+                                Confirm Booking
+                                <span class="material-symbols-outlined" data-icon="arrow_forward">arrow_forward</span>
+</button>
+</div>
+</form>
+</div>
+</div>
+<!-- Contact Information Sidebar -->
+<div class="lg:col-span-4 space-y-6">
+<!-- Direct Contact Card -->
+<div class="bg-surface-container-lowest rounded-xl border border-surface-container-highest p-6 shadow-sm flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-primary-fixed rounded-full flex items-center justify-center mb-4 text-on-primary-fixed">
+<span class="material-symbols-outlined text-3xl" data-icon="support_agent">support_agent</span>
+</div>
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-2">Need Help?</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">Call our support team directly for immediate assistance or custom requests.</p>
+<a class="font-price-display text-price-display text-primary mb-6 hover:text-secondary transition-colors" href="tel:+254747802104">
+                        +254 747 802 104
+                    </a>
+<!-- WhatsApp Button -->
+<a class="w-full bg-[#22C55E] text-white font-body-md text-body-md font-semibold py-3 px-6 rounded-xl hover:bg-[#1ea951] transition-colors flex justify-center items-center gap-2 shadow-sm" href="https://wa.me/254747802104" rel="noopener noreferrer" target="_blank">
+<svg class="w-6 h-6 fill-current" viewbox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51a12.8 12.8 0 0 0-.57-.01c-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 0 1-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 0 1-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 0 1 2.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0 0 12.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 0 0 5.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 0 0-3.48-8.413Z"></path></svg>
+                        WhatsApp Us
+                    </a>
+</div>
+<!-- Trust Indicators -->
+<div class="bg-surface-container-low rounded-xl p-6 space-y-4">
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-on-tertiary-container" data-icon="verified_user">verified_user</span>
+<div>
+<h4 class="font-body-md font-semibold text-primary">Satisfaction Guaranteed</h4>
+<p class="font-body-md text-sm text-on-surface-variant">We don't leave until you are completely satisfied with our work.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-on-tertiary-container" data-icon="directions_car">directions_car</span>
+<div>
+<h4 class="font-body-md font-semibold text-primary">No Hidden Fees</h4>
+<p class="font-body-md text-sm text-on-surface-variant">Transport and basic cleaning supplies are included in all our rates.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-on-tertiary-container" data-icon="schedule">schedule</span>
+<div>
+<h4 class="font-body-md font-semibold text-primary">Reliable Scheduling</h4>
+<p class="font-body-md text-sm text-on-surface-variant">We arrive on time, every time, respecting your busy schedule.</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full py-section-gap px-margin-mobile md:px-margin-desktop bg-inverse-surface dark:bg-surface-container-highest">
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-7xl mx-auto">
+<div class="md:col-span-1">
+<div class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-surface mb-4">
+                    Dust Busters
+                </div>
+<p class="font-body-md text-body-md text-outline-variant">
+                    Professional Cleaning Services.
+                </p>
+</div>
+<div class="flex flex-col space-y-2 font-body-md text-body-md">
+<a class="text-outline-variant hover:text-surface-container-lowest transition-colors" href="index.html">Services</a>
+<a class="text-outline-variant hover:text-surface-container-lowest transition-colors" href="pricing.html">Pricing</a>
+</div>
+<div class="flex flex-col space-y-2 font-body-md text-body-md">
+<a class="text-outline-variant hover:text-surface-container-lowest transition-colors" href="#">Terms of Service</a>
+<a class="text-outline-variant hover:text-surface-container-lowest transition-colors" href="#">Privacy Policy</a>
+</div>
+<div class="flex flex-col space-y-2 font-body-md text-body-md">
+<a class="text-outline-variant hover:text-surface-container-lowest transition-colors" href="#">Instagram</a>
+<a class="text-outline-variant hover:text-surface-container-lowest transition-colors" href="#">Facebook</a>
+</div>
+<div class="md:col-span-4 mt-8 pt-8 border-t border-outline/30 font-body-md text-body-md text-outline-variant text-center md:text-left">
+                © 2024 Dust Busters. All rights reserved.
+                <p class="font-label-sm text-label-sm text-outline-variant mt-1">Website developed by Codzure Solutions</p>
+            </div>
+</div>
+</footer>
+</body></html>
