@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 
 <html class="light" lang="en"><head>
+<script>
+    if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+        document.documentElement.classList.remove('light');
+    } else {
+        document.documentElement.classList.remove('dark');
+        document.documentElement.classList.add('light');
+    }
+</script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Dust Busters - Services &amp; Pricing</title>
@@ -161,44 +170,86 @@
         }
       </style>
 </head>
-<body class="bg-background text-on-surface font-body-md antialiased pt-24">
-<!-- TopNavBar -->
-<nav class="bg-surface dark:bg-inverse-surface fixed top-0 w-full z-50 border-b border-outline-variant dark:border-outline">
+<body class="bg-background text-on-surface font-body-md antialiased pt-[72px] relative bg-transparent">
+<!-- Fixed Background Shader Container -->
+<div class="fixed inset-0 z-[-1] pointer-events-none" id="shader-background"></div>
+<!-- TopNavBar Component -->
+<header class="bg-surface/90 backdrop-blur-md dark:bg-inverse-surface/90 font-body-md text-body-md fixed top-0 w-full z-50 border-b border-outline-variant dark:border-outline shadow-none">
 <div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-7xl mx-auto">
 <div class="font-headline-lg text-headline-lg font-bold text-primary dark:text-inverse-primary tracking-tight">
                 Dust Busters
             </div>
-<div class="hidden md:flex items-center space-x-8">
-<a class="text-on-surface-variant dark:text-on-primary-container font-body-md text-body-md hover:text-secondary transition-colors duration-200" href="index.html">Services</a>
-<a class="text-secondary font-bold border-b-2 border-secondary pb-1 font-body-md text-body-md hover:text-secondary transition-colors duration-200" href="pricing.html">Pricing</a>
-<a class="text-on-surface-variant dark:text-on-primary-container font-body-md text-body-md hover:text-secondary transition-colors duration-200" href="index.html#about">About Us</a>
-</div>
-<div class="flex items-center space-x-4">
-<a class="hidden md:block bg-primary text-on-primary px-6 py-2 rounded-DEFAULT font-body-md text-body-md hover:scale-95 transition-transform duration-200" href="booking.html">
-                    Book Now
-                </a>
+<nav class="hidden md:flex gap-gutter items-center">
+<a class="text-on-surface-variant dark:text-inverse-on-surface hover:text-secondary transition-colors duration-200" href="index.html">Services</a>
+<a class="text-secondary font-bold border-b-2 border-secondary pb-1 transition-colors duration-200" href="pricing.html">Pricing</a>
+<a class="text-on-surface-variant dark:text-inverse-on-surface hover:text-secondary transition-colors duration-200" href="index.html#about">About Us</a>
+</nav>
+<div class="flex items-center gap-gutter">
+<!-- Theme Toggle Button -->
+<button id="theme-toggle" class="text-primary dark:text-inverse-primary hover:bg-surface-variant dark:hover:bg-white/10 rounded-full p-2 focus:outline-none transition-colors" aria-label="Toggle Dark Mode">
+<span id="theme-toggle-dark-icon" class="material-symbols-outlined hidden text-2xl">dark_mode</span>
+<span id="theme-toggle-light-icon" class="material-symbols-outlined hidden text-2xl">light_mode</span>
+</button>
+<a class="bg-primary text-on-primary font-body-md text-body-md px-6 py-2 rounded-full hover:scale-95 transition-transform duration-200 hidden md:inline-block animate-pulse-glow" href="booking.html">Book Now</a>
 <button aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle menu" class="md:hidden text-primary dark:text-inverse-primary" id="mobile-menu-button">
 <span class="material-symbols-outlined text-2xl">menu</span>
 </button>
 </div>
 </div>
 <div class="hidden md:hidden flex-col gap-1 px-margin-mobile pb-4 border-t border-outline-variant dark:border-outline" id="mobile-menu">
-<a class="py-3 text-on-surface-variant dark:text-on-primary-container hover:text-secondary transition-colors duration-200" href="index.html">Services</a>
-<a class="py-3 text-on-surface-variant dark:text-on-primary-container hover:text-secondary transition-colors duration-200" href="pricing.html">Pricing</a>
-<a class="py-3 text-on-surface-variant dark:text-on-primary-container hover:text-secondary transition-colors duration-200" href="index.html#about">About Us</a>
-<a class="mt-2 bg-primary text-on-primary text-center font-body-md text-body-md px-6 py-2 rounded-DEFAULT" href="booking.html">Book Now</a>
+<a class="py-3 text-on-surface-variant dark:text-inverse-on-surface hover:text-secondary transition-colors duration-200" href="index.html">Services</a>
+<a class="py-3 text-on-surface-variant dark:text-inverse-on-surface hover:text-secondary transition-colors duration-200" href="pricing.html">Pricing</a>
+<a class="py-3 text-on-surface-variant dark:text-inverse-on-surface hover:text-secondary transition-colors duration-200" href="index.html#about">About Us</a>
+<a class="mt-2 bg-primary text-on-primary text-center font-body-md text-body-md px-6 py-2 rounded-full" href="booking.html">Book Now</a>
 </div>
-</nav>
+</header>
 <script>
     (() => {
         const btn = document.getElementById('mobile-menu-button');
         const menu = document.getElementById('mobile-menu');
-        if (!btn || !menu) return;
-        btn.addEventListener('click', () => {
-            const isOpen = menu.classList.toggle('flex');
-            menu.classList.toggle('hidden');
-            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        });
+        if (btn && menu) {
+            btn.addEventListener('click', () => {
+                const isOpen = menu.classList.toggle('flex');
+                menu.classList.toggle('hidden');
+                btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+        }
+
+        const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+        const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        if (themeToggleBtn && themeToggleDarkIcon && themeToggleLightIcon) {
+            if (document.documentElement.classList.contains('dark')) {
+                themeToggleLightIcon.classList.remove('hidden');
+            } else {
+                themeToggleDarkIcon.classList.remove('hidden');
+            }
+            themeToggleBtn.addEventListener('click', () => {
+                themeToggleDarkIcon.classList.toggle('hidden');
+                themeToggleLightIcon.classList.toggle('hidden');
+                if (localStorage.getItem('color-theme')) {
+                    if (localStorage.getItem('color-theme') === 'light') {
+                        document.documentElement.classList.add('dark');
+                        document.documentElement.classList.remove('light');
+                        localStorage.setItem('color-theme', 'dark');
+                    } else {
+                        document.documentElement.classList.remove('dark');
+                        document.documentElement.classList.add('light');
+                        localStorage.setItem('color-theme', 'light');
+                    }
+                } else {
+                    if (document.documentElement.classList.contains('dark')) {
+                        document.documentElement.classList.remove('dark');
+                        document.documentElement.classList.add('light');
+                        localStorage.setItem('color-theme', 'light');
+                    } else {
+                        document.documentElement.classList.add('dark');
+                        document.documentElement.classList.remove('light');
+                        localStorage.setItem('color-theme', 'dark');
+                    }
+                }
+            });
+        }
     })();
 </script>
 <script>
@@ -240,15 +291,15 @@
 <!-- Header Section -->
 <header class="max-w-7xl mx-auto px-margin-mobile md:px-margin-desktop pt-16 pb-12">
 <div class="max-w-2xl">
-<h1 class="font-headline-xl text-headline-xl text-primary mb-6">Clear, Transparent Pricing.</h1>
-<p class="font-body-lg text-body-lg text-on-surface-variant mb-8 max-w-lg">
+<h1 class="font-headline-xl text-headline-xl text-primary dark:text-inverse-primary mb-6">Clear, Transparent Pricing.</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant dark:text-surface-container-lowest/80 mb-8 max-w-lg">
                     Professional grade cleaning services tailored to your space. No hidden fees, just reliable, spotless results you can bank on.
                 </p>
 <div class="flex flex-wrap gap-4 items-center">
-<div class="flex items-center text-on-primary-fixed font-label-sm text-label-sm bg-primary-fixed px-3 py-1.5 rounded-full">
+<div class="flex items-center text-on-primary-fixed dark:text-inverse-on-surface font-label-sm text-label-sm bg-primary-fixed dark:bg-inverse-surface px-3 py-1.5 rounded-full">
 <span class="material-symbols-outlined text-[16px] mr-1">verified_user</span> Satisfaction Guaranteed
                     </div>
-<div class="flex items-center text-on-primary-fixed font-label-sm text-label-sm bg-primary-fixed px-3 py-1.5 rounded-full">
+<div class="flex items-center text-on-primary-fixed dark:text-inverse-on-surface font-label-sm text-label-sm bg-primary-fixed dark:bg-inverse-surface px-3 py-1.5 rounded-full">
 <span class="material-symbols-outlined text-[16px] mr-1">local_shipping</span> No Extra Transport Charges
                     </div>
 </div>
@@ -259,51 +310,51 @@
 <section class="mb-section-gap">
 <div class="mb-10 flex flex-col md:flex-row md:items-end justify-between">
 <div>
-<h2 class="font-headline-lg text-headline-lg md:text-headline-lg-mobile text-primary mb-2">Standard Cleaning Rates</h2>
-<p class="font-body-md text-body-md text-on-surface-variant">Flat-rate pricing based on your home size.</p>
+<h2 class="font-headline-lg text-headline-lg md:text-headline-lg-mobile text-primary dark:text-inverse-primary mb-2">Standard Cleaning Rates</h2>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-surface-container-lowest/80">Flat-rate pricing based on your home size.</p>
 </div>
 <div class="mt-4 md:mt-0 flex gap-2">
 <button class="px-4 py-2 bg-secondary text-on-secondary rounded-DEFAULT font-label-sm text-label-sm shadow-sm flex items-center gap-2" id="freq-onetime">
 <span class="material-symbols-outlined text-[16px]">check</span> One-Time
                     </button>
-<button class="px-4 py-2 bg-surface-container text-on-surface-variant border border-outline-variant rounded-DEFAULT font-label-sm text-label-sm hover:bg-surface-variant transition-colors" id="freq-weekly">
+<button class="px-4 py-2 bg-surface-container dark:bg-inverse-surface text-on-surface-variant dark:text-inverse-on-surface border border-outline-variant dark:border-outline rounded-DEFAULT font-label-sm text-label-sm hover:bg-surface-variant transition-colors" id="freq-weekly">
                         Weekly (-10%)
                     </button>
 </div>
 </div>
 <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
 <!-- Bedsitter -->
-<div class="bg-surface-container-lowest border border-surface-variant p-6 rounded-xl premium-shadow transition-all duration-300 relative group overflow-hidden flex flex-col justify-between h-full">
+<div class="bg-surface-container-lowest dark:bg-inverse-surface/90 border border-surface-variant dark:border-outline p-6 rounded-xl premium-shadow transition-all duration-300 relative group overflow-hidden flex flex-col justify-between h-full">
 <div>
-<div class="h-10 w-10 bg-primary-fixed rounded-lg flex items-center justify-center text-primary mb-4">
+<div class="h-10 w-10 bg-primary-fixed dark:bg-surface-container-highest/20 rounded-lg flex items-center justify-center text-primary dark:text-inverse-primary mb-4">
 <span class="material-symbols-outlined">chair</span>
 </div>
-<h3 class="font-body-lg text-body-lg font-semibold text-primary mb-1">Bedsitter / Studio</h3>
-<p class="font-label-sm text-label-sm text-on-surface-variant mb-6 uppercase tracking-wider">Base Rate</p>
+<h3 class="font-body-lg text-body-lg font-semibold text-primary dark:text-inverse-primary mb-1">Bedsitter / Studio</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant dark:text-inverse-primary/70 mb-6 uppercase tracking-wider">Base Rate</p>
 </div>
 <div>
-<div class="font-price-display text-price-display text-primary mb-6 flex items-baseline">
-<span class="text-sm font-normal text-outline mr-1">KES</span><span class="price-value" data-base="2500">2,500</span>
+<div class="font-price-display text-price-display text-primary dark:text-inverse-primary mb-6 flex items-baseline">
+<span class="text-sm font-normal text-outline dark:text-inverse-primary/60 mr-1">KES</span><span class="price-value" data-base="2500">2,500</span>
                         </div>
-<a class="w-full py-2.5 bg-surface border border-primary text-primary rounded-DEFAULT font-label-sm text-label-sm hover:bg-primary hover:text-on-primary transition-colors block text-center" href="booking.html">
+<a class="w-full py-2.5 bg-surface dark:bg-surface-container-highest/10 border border-primary dark:border-outline text-primary dark:text-inverse-primary rounded-DEFAULT font-label-sm text-label-sm hover:bg-primary hover:text-on-primary transition-colors block text-center" href="booking.html?size=bedsitter">
                             Select Plan
                         </a>
 </div>
 </div>
 <!-- 1 Bedroom -->
-<div class="bg-surface-container-lowest border border-surface-variant p-6 rounded-xl premium-shadow transition-all duration-300 relative group overflow-hidden flex flex-col justify-between h-full">
+<div class="bg-surface-container-lowest dark:bg-inverse-surface/90 border border-surface-variant dark:border-outline p-6 rounded-xl premium-shadow transition-all duration-300 relative group overflow-hidden flex flex-col justify-between h-full">
 <div>
-<div class="h-10 w-10 bg-primary-fixed rounded-lg flex items-center justify-center text-primary mb-4">
+<div class="h-10 w-10 bg-primary-fixed dark:bg-surface-container-highest/20 rounded-lg flex items-center justify-center text-primary dark:text-inverse-primary mb-4">
 <span class="material-symbols-outlined">bed</span>
 </div>
-<h3 class="font-body-lg text-body-lg font-semibold text-primary mb-1">1 Bedroom</h3>
-<p class="font-label-sm text-label-sm text-on-surface-variant mb-6 uppercase tracking-wider">Base Rate</p>
+<h3 class="font-body-lg text-body-lg font-semibold text-primary dark:text-inverse-primary mb-1">1 Bedroom</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant dark:text-inverse-primary/70 mb-6 uppercase tracking-wider">Base Rate</p>
 </div>
 <div>
-<div class="font-price-display text-price-display text-primary mb-6 flex items-baseline">
-<span class="text-sm font-normal text-outline mr-1">KES</span><span class="price-value" data-base="3000">3,000</span>
+<div class="font-price-display text-price-display text-primary dark:text-inverse-primary mb-6 flex items-baseline">
+<span class="text-sm font-normal text-outline dark:text-inverse-primary/60 mr-1">KES</span><span class="price-value" data-base="3000">3,000</span>
                         </div>
-<a class="w-full py-2.5 bg-surface border border-primary text-primary rounded-DEFAULT font-label-sm text-label-sm hover:bg-primary hover:text-on-primary transition-colors block text-center" href="booking.html">
+<a class="w-full py-2.5 bg-surface dark:bg-surface-container-highest/10 border border-primary dark:border-outline text-primary dark:text-inverse-primary rounded-DEFAULT font-label-sm text-label-sm hover:bg-primary hover:text-on-primary transition-colors block text-center" href="booking.html?size=1bed">
                             Select Plan
                         </a>
 </div>
@@ -324,39 +375,39 @@
 <div class="font-price-display text-price-display text-on-primary mb-6 flex items-baseline">
 <span class="text-sm font-normal text-inverse-primary mr-1">KES</span><span class="price-value" data-base="4000">4,000</span>
                         </div>
-<a class="w-full py-2.5 bg-on-primary text-primary border border-transparent rounded-DEFAULT font-label-sm text-label-sm hover:bg-surface-variant transition-colors shadow-sm block text-center" href="booking.html">
+<a class="w-full py-2.5 bg-on-primary text-primary border border-transparent rounded-DEFAULT font-label-sm text-label-sm hover:bg-surface-variant transition-colors shadow-sm block text-center" href="booking.html?size=2bed">
                             Select Plan
                         </a>
 </div>
 </div>
 <!-- 3 Bedroom -->
-<div class="bg-surface-container-lowest border border-surface-variant p-6 rounded-xl premium-shadow transition-all duration-300 relative group overflow-hidden flex flex-col justify-between h-full">
+<div class="bg-surface-container-lowest dark:bg-inverse-surface/90 border border-surface-variant dark:border-outline p-6 rounded-xl premium-shadow transition-all duration-300 relative group overflow-hidden flex flex-col justify-between h-full">
 <div>
-<div class="h-10 w-10 bg-primary-fixed rounded-lg flex items-center justify-center text-primary mb-4">
+<div class="h-10 w-10 bg-primary-fixed dark:bg-surface-container-highest/20 rounded-lg flex items-center justify-center text-primary dark:text-inverse-primary mb-4">
 <span class="material-symbols-outlined">meeting_room</span>
 </div>
-<h3 class="font-body-lg text-body-lg font-semibold text-primary mb-1">3 Bedroom</h3>
-<p class="font-label-sm text-label-sm text-on-surface-variant mb-6 uppercase tracking-wider">Base Rate</p>
+<h3 class="font-body-lg text-body-lg font-semibold text-primary dark:text-inverse-primary mb-1">3 Bedroom</h3>
+<p class="font-label-sm text-label-sm text-on-surface-variant dark:text-inverse-primary/70 mb-6 uppercase tracking-wider">Base Rate</p>
 </div>
 <div>
-<div class="font-price-display text-price-display text-primary mb-6 flex items-baseline">
-<span class="text-sm font-normal text-outline mr-1">KES</span><span class="price-value" data-base="5500">5,500</span>
+<div class="font-price-display text-price-display text-primary dark:text-inverse-primary mb-6 flex items-baseline">
+<span class="text-sm font-normal text-outline dark:text-inverse-primary/60 mr-1">KES</span><span class="price-value" data-base="5500">5,500</span>
                         </div>
-<a class="w-full py-2.5 bg-surface border border-primary text-primary rounded-DEFAULT font-label-sm text-label-sm hover:bg-primary hover:text-on-primary transition-colors block text-center" href="booking.html">
+<a class="w-full py-2.5 bg-surface dark:bg-surface-container-highest/10 border border-primary dark:border-outline text-primary dark:text-inverse-primary rounded-DEFAULT font-label-sm text-label-sm hover:bg-primary hover:text-on-primary transition-colors block text-center" href="booking.html?size=3bed">
                             Select Plan
                         </a>
 </div>
 </div>
 </div>
 <!-- 4+ Bedroom Callout -->
-<div class="mt-6 bg-surface-container border border-surface-variant rounded-xl p-6 flex flex-col md:flex-row items-center justify-between">
+<div class="mt-6 bg-surface-container dark:bg-inverse-surface border border-surface-variant dark:border-outline rounded-xl p-6 flex flex-col md:flex-row items-center justify-between">
 <div class="flex items-center mb-4 md:mb-0">
-<div class="h-12 w-12 bg-surface-container-lowest rounded-full flex items-center justify-center text-primary mr-4 border border-outline-variant">
+<div class="h-12 w-12 bg-surface-container-lowest dark:bg-surface-container-highest/20 rounded-full flex items-center justify-center text-primary dark:text-inverse-primary mr-4 border border-outline-variant dark:border-outline">
 <span class="material-symbols-outlined">home_work</span>
 </div>
 <div>
-<h4 class="font-body-lg text-body-lg font-semibold text-primary">4+ Bedrooms / Villas</h4>
-<p class="font-body-md text-body-md text-on-surface-variant">Customized teams for large properties.</p>
+<h4 class="font-body-lg text-body-lg font-semibold text-primary dark:text-inverse-primary">4+ Bedrooms / Villas</h4>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-surface-container-lowest/80">Customized teams for large properties.</p>
 </div>
 </div>
 <a class="px-6 py-3 bg-[#22C55E] text-white rounded-DEFAULT font-label-sm text-label-sm shadow-sm flex items-center gap-2 hover:bg-opacity-90 transition-all w-full md:w-auto justify-center" href="https://wa.me/254747802104" rel="noopener noreferrer" target="_blank">
@@ -367,102 +418,102 @@
 <!-- Specialized Cleaning Table -->
 <section>
 <div class="mb-8">
-<h2 class="font-headline-lg text-headline-lg md:text-headline-lg-mobile text-primary mb-2">Specialized Services</h2>
-<p class="font-body-md text-body-md text-on-surface-variant">Targeted deep cleaning for specific areas or occasions.</p>
+<h2 class="font-headline-lg text-headline-lg md:text-headline-lg-mobile text-primary dark:text-inverse-primary mb-2">Specialized Services</h2>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-surface-container-lowest/80">Targeted deep cleaning for specific areas or occasions.</p>
 </div>
-<div class="bg-surface-container-lowest border border-surface-variant rounded-xl overflow-hidden shadow-sm">
+<div class="bg-surface-container-lowest dark:bg-inverse-surface/90 border border-surface-variant dark:border-outline rounded-xl overflow-hidden shadow-sm">
 <!-- Header -->
-<div class="grid grid-cols-12 gap-4 px-6 py-4 border-b border-surface-variant bg-surface-container-low text-label-sm font-label-sm text-on-surface-variant uppercase tracking-wider">
+<div class="grid grid-cols-12 gap-4 px-6 py-4 border-b border-surface-variant dark:border-outline bg-surface-container-low dark:bg-inverse-surface text-label-sm font-label-sm text-on-surface-variant dark:text-inverse-primary/80 uppercase tracking-wider">
 <div class="col-span-8 md:col-span-6">Service Type</div>
 <div class="col-span-4 md:col-span-4 text-right md:text-left">Pricing</div>
 <div class="col-span-12 md:col-span-2 hidden md:block text-right">Action</div>
 </div>
 <!-- Row 1 -->
-<div class="grid grid-cols-12 gap-4 px-6 py-5 border-b border-surface-variant items-center hover:bg-surface-container-low transition-colors">
+<div class="grid grid-cols-12 gap-4 px-6 py-5 border-b border-surface-variant dark:border-outline items-center hover:bg-surface-container-low dark:hover:bg-inverse-surface transition-colors">
 <div class="col-span-8 md:col-span-6 flex items-center">
-<span class="material-symbols-outlined text-outline mr-3 hidden sm:block">countertops</span>
+<span class="material-symbols-outlined text-outline dark:text-inverse-primary/70 mr-3 hidden sm:block">countertops</span>
 <div>
-<div class="font-body-md text-body-md font-semibold text-primary">Kitchen &amp; Bathroom Deep Clean</div>
-<div class="font-label-sm text-label-sm text-on-surface-variant mt-1 hidden sm:block">Intensive scrubbing, degreasing, and sanitization.</div>
+<div class="font-body-md text-body-md font-semibold text-primary dark:text-inverse-primary">Kitchen &amp; Bathroom Deep Clean</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-container-lowest/80 mt-1 hidden sm:block">Intensive scrubbing, degreasing, and sanitization.</div>
 </div>
 </div>
-<div class="col-span-4 md:col-span-4 flex items-center justify-end md:justify-start font-price-display text-[18px] text-primary">
-<span class="text-xs font-normal text-outline mr-1">KES</span>2,000
+<div class="col-span-4 md:col-span-4 flex items-center justify-end md:justify-start font-price-display text-[18px] text-primary dark:text-inverse-primary">
+<span class="text-xs font-normal text-outline dark:text-inverse-primary/60 mr-1">KES</span>2,000
                     </div>
 <div class="col-span-12 md:col-span-2 mt-4 md:mt-0 flex justify-end">
-<a class="w-full md:w-auto px-4 py-1.5 border border-primary text-primary rounded-DEFAULT font-label-sm text-label-sm hover:bg-primary hover:text-on-primary transition-colors text-center block" href="booking.html">
+<a class="w-full md:w-auto px-4 py-1.5 border border-primary dark:border-outline text-primary dark:text-inverse-primary rounded-DEFAULT font-label-sm text-label-sm hover:bg-primary dark:hover:bg-surface-container-highest/25 hover:text-on-primary transition-colors text-center block" href="booking.html?service=kitchen-bath-deep-clean">
                             Add
                         </a>
 </div>
 </div>
 <!-- Row 2 -->
-<div class="grid grid-cols-12 gap-4 px-6 py-5 border-b border-surface-variant items-center hover:bg-surface-container-low transition-colors">
+<div class="grid grid-cols-12 gap-4 px-6 py-5 border-b border-surface-variant dark:border-outline items-center hover:bg-surface-container-low dark:hover:bg-inverse-surface transition-colors">
 <div class="col-span-8 md:col-span-6 flex items-center">
-<span class="material-symbols-outlined text-outline mr-3 hidden sm:block">local_shipping</span>
+<span class="material-symbols-outlined text-outline dark:text-inverse-primary/70 mr-3 hidden sm:block">local_shipping</span>
 <div>
-<div class="font-body-md text-body-md font-semibold text-primary">Move-in / Move-out</div>
-<div class="font-label-sm text-label-sm text-on-surface-variant mt-1 hidden sm:block">Comprehensive cleaning for empty spaces.</div>
+<div class="font-body-md text-body-md font-semibold text-primary dark:text-inverse-primary">Move-in / Move-out</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-container-lowest/80 mt-1 hidden sm:block">Comprehensive cleaning for empty spaces.</div>
 </div>
 </div>
-<div class="col-span-4 md:col-span-4 flex items-center justify-end md:justify-start font-price-display text-[18px] text-primary">
-<span class="text-xs font-normal text-outline mr-1">From KES</span>6,000
+<div class="col-span-4 md:col-span-4 flex items-center justify-end md:justify-start font-price-display text-[18px] text-primary dark:text-inverse-primary">
+<span class="text-xs font-normal text-outline dark:text-inverse-primary/60 mr-1">From KES</span>5,000
                     </div>
 <div class="col-span-12 md:col-span-2 mt-4 md:mt-0 flex justify-end">
-<a class="w-full md:w-auto px-4 py-1.5 border border-primary text-primary rounded-DEFAULT font-label-sm text-label-sm hover:bg-primary hover:text-on-primary transition-colors text-center block" href="https://wa.me/254747802104?text=Hi%2C%20I%27d%20like%20a%20quote%20for%20Move-in%20%2F%20Move-out%20cleaning." rel="noopener noreferrer" target="_blank">
+<a class="w-full md:w-auto px-4 py-1.5 border border-primary dark:border-outline text-primary dark:text-inverse-primary rounded-DEFAULT font-label-sm text-label-sm hover:bg-primary dark:hover:bg-surface-container-highest/25 hover:text-on-primary transition-colors text-center block" href="https://wa.me/254747802104?text=Hi%2C%20I%27d%20like%20a%20quote%20for%20Move-in%20%2F%20Move-out%20cleaning." rel="noopener noreferrer" target="_blank">
                             Quote
                         </a>
 </div>
 </div>
 <!-- Row 3 -->
-<div class="grid grid-cols-12 gap-4 px-6 py-5 border-b border-surface-variant items-center hover:bg-surface-container-low transition-colors">
+<div class="grid grid-cols-12 gap-4 px-6 py-5 border-b border-surface-variant dark:border-outline items-center hover:bg-surface-container-low dark:hover:bg-inverse-surface transition-colors">
 <div class="col-span-8 md:col-span-6 flex items-center">
-<span class="material-symbols-outlined text-outline mr-3 hidden sm:block">window</span>
+<span class="material-symbols-outlined text-outline dark:text-inverse-primary/70 mr-3 hidden sm:block">window</span>
 <div>
-<div class="font-body-md text-body-md font-semibold text-primary">Window Cleaning</div>
-<div class="font-label-sm text-label-sm text-on-surface-variant mt-1 hidden sm:block">Interior and exterior (reachable) glass cleaning.</div>
+<div class="font-body-md text-body-md font-semibold text-primary dark:text-inverse-primary">Window Cleaning</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-container-lowest/80 mt-1 hidden sm:block">Interior and exterior (reachable) glass cleaning.</div>
 </div>
 </div>
-<div class="col-span-4 md:col-span-4 flex items-center justify-end md:justify-start font-price-display text-[18px] text-primary">
-<span class="text-xs font-normal text-outline mr-1">KES</span>350 <span class="text-xs font-normal text-outline ml-1">/ window</span>
+<div class="col-span-4 md:col-span-4 flex items-center justify-end md:justify-start font-price-display text-[18px] text-primary dark:text-inverse-primary">
+<span class="text-xs font-normal text-outline dark:text-inverse-primary/60 mr-1">KES</span>350 <span class="text-xs font-normal text-outline dark:text-inverse-primary/60 ml-1">/ window</span>
 </div>
 <div class="col-span-12 md:col-span-2 mt-4 md:mt-0 flex justify-end">
-<a class="w-full md:w-auto px-4 py-1.5 border border-primary text-primary rounded-DEFAULT font-label-sm text-label-sm hover:bg-primary hover:text-on-primary transition-colors text-center block" href="booking.html">
+<a class="w-full md:w-auto px-4 py-1.5 border border-primary dark:border-outline text-primary dark:text-inverse-primary rounded-DEFAULT font-label-sm text-label-sm hover:bg-primary dark:hover:bg-surface-container-highest/25 hover:text-on-primary transition-colors text-center block" href="booking.html?service=window">
                             Add
                         </a>
 </div>
 </div>
 <!-- Row 4 -->
-<div class="grid grid-cols-12 gap-4 px-6 py-5 border-b border-surface-variant items-center hover:bg-surface-container-low transition-colors">
+<div class="grid grid-cols-12 gap-4 px-6 py-5 border-b border-surface-variant dark:border-outline items-center hover:bg-surface-container-low dark:hover:bg-inverse-surface transition-colors">
 <div class="col-span-8 md:col-span-6 flex items-center">
-<span class="material-symbols-outlined text-outline mr-3 hidden sm:block">mop</span>
+<span class="material-symbols-outlined text-outline dark:text-inverse-primary/70 mr-3 hidden sm:block">mop</span>
 <div>
-<div class="font-body-md text-body-md font-semibold text-primary">Mop &amp; Sweep Floor Care</div>
-<div class="font-label-sm text-label-sm text-on-surface-variant mt-1 hidden sm:block">Routine floor mopping and sweeping upkeep.</div>
+<div class="font-body-md text-body-md font-semibold text-primary dark:text-inverse-primary">Mop &amp; Sweep Floor Care</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-container-lowest/80 mt-1 hidden sm:block">Routine floor mopping and sweeping upkeep.</div>
 </div>
 </div>
-<div class="col-span-4 md:col-span-4 flex items-center justify-end md:justify-start font-price-display text-[18px] text-primary">
-<span class="text-xs font-normal text-outline mr-1">KES</span>2,500
+<div class="col-span-4 md:col-span-4 flex items-center justify-end md:justify-start font-price-display text-[18px] text-primary dark:text-inverse-primary">
+<span class="text-xs font-normal text-outline dark:text-inverse-primary/60 mr-1">KES</span>2,500
                     </div>
 <div class="col-span-12 md:col-span-2 mt-4 md:mt-0 flex justify-end">
-<a class="w-full md:w-auto px-4 py-1.5 border border-primary text-primary rounded-DEFAULT font-label-sm text-label-sm hover:bg-primary hover:text-on-primary transition-colors text-center block" href="booking.html">
+<a class="w-full md:w-auto px-4 py-1.5 border border-primary dark:border-outline text-primary dark:text-inverse-primary rounded-DEFAULT font-label-sm text-label-sm hover:bg-primary dark:hover:bg-surface-container-highest/25 hover:text-on-primary transition-colors text-center block" href="booking.html?service=mop-sweep">
                             Add
                         </a>
 </div>
 </div>
 <!-- Row 5 -->
-<div class="grid grid-cols-12 gap-4 px-6 py-5 items-center hover:bg-surface-container-low transition-colors">
+<div class="grid grid-cols-12 gap-4 px-6 py-5 items-center hover:bg-surface-container-low dark:hover:bg-inverse-surface transition-colors">
 <div class="col-span-8 md:col-span-6 flex items-center">
-<span class="material-symbols-outlined text-outline mr-3 hidden sm:block">business_center</span>
+<span class="material-symbols-outlined text-outline dark:text-inverse-primary/70 mr-3 hidden sm:block">business_center</span>
 <div>
-<div class="font-body-md text-body-md font-semibold text-primary">Office Cleaning</div>
-<div class="font-label-sm text-label-sm text-on-surface-variant mt-1 hidden sm:block">Workspace cleaning for offices and commercial spaces.</div>
+<div class="font-body-md text-body-md font-semibold text-primary dark:text-inverse-primary">Office Cleaning</div>
+<div class="font-label-sm text-label-sm text-on-surface-variant dark:text-surface-container-lowest/80 mt-1 hidden sm:block">Workspace cleaning for offices and commercial spaces.</div>
 </div>
 </div>
-<div class="col-span-4 md:col-span-4 flex items-center justify-end md:justify-start font-price-display text-[18px] text-primary">
-<span class="text-xs font-normal text-outline mr-1">From KES</span>5,000
+<div class="col-span-4 md:col-span-4 flex items-center justify-end md:justify-start font-price-display text-[18px] text-primary dark:text-inverse-primary">
+<span class="text-xs font-normal text-outline dark:text-inverse-primary/60 mr-1">From KES</span>5,000
                     </div>
 <div class="col-span-12 md:col-span-2 mt-4 md:mt-0 flex justify-end">
-<a class="w-full md:w-auto px-4 py-1.5 border border-primary text-primary rounded-DEFAULT font-label-sm text-label-sm hover:bg-primary hover:text-on-primary transition-colors text-center block" href="https://wa.me/254747802104?text=Hi%2C%20I%27d%20like%20a%20quote%20for%20Office%20Cleaning." rel="noopener noreferrer" target="_blank">
+<a class="w-full md:w-auto px-4 py-1.5 border border-primary dark:border-outline text-primary dark:text-inverse-primary rounded-DEFAULT font-label-sm text-label-sm hover:bg-primary dark:hover:bg-surface-container-highest/25 hover:text-on-primary transition-colors text-center block" href="https://wa.me/254747802104?text=Hi%2C%20I%27d%20like%20a%20quote%20for%20Office%20Cleaning." rel="noopener noreferrer" target="_blank">
                             Quote
                         </a>
 </div>
@@ -471,7 +522,7 @@
 </section>
 </main>
 <!-- Footer -->
-<footer class="bg-inverse-surface dark:bg-surface-container-highest w-full py-section-gap px-margin-desktop">
+<footer class="bg-inverse-surface w-full py-section-gap px-margin-desktop">
 <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-7xl mx-auto">
 <div class="col-span-1 md:col-span-2">
 <div class="font-headline-lg text-headline-lg text-surface mb-4">
@@ -496,4 +547,98 @@
 </div>
 </div>
 </footer>
+<!-- Background Shader Setup -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const bgContainer = document.getElementById('shader-background');
+            const canvas = document.createElement('canvas');
+            canvas.style.display = 'block';
+            canvas.style.width = '100%';
+            canvas.style.height = '100%';
+            bgContainer.appendChild(canvas);
+
+            function syncSize() {
+                const w = bgContainer.clientWidth || window.innerWidth;
+                const h = bgContainer.clientHeight || window.innerHeight;
+                if (canvas.width !== w || canvas.height !== h) {
+                    canvas.width = w;
+                    canvas.height = h;
+                }
+            }
+            if (typeof ResizeObserver !== 'undefined') {
+                new ResizeObserver(syncSize).observe(bgContainer);
+            }
+            syncSize();
+
+            const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+            if (!gl) return;
+
+            const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+            const fs = `precision highp float;
+varying vec2 v_texCoord;
+uniform float u_time;
+uniform vec2 u_resolution;
+uniform float u_darkmode;
+
+void main() {
+    vec2 uv = v_texCoord;
+
+    // Create a fluid, organic movement
+    float noise = sin(uv.x * 3.0 + u_time * 0.5) * cos(uv.y * 2.0 - u_time * 0.3);
+    noise += sin(uv.y * 5.0 + u_time * 0.8) * 0.2;
+
+    // Mix color palettes depending on u_darkmode (Kenya Power Palette in light, dark navy/grey in dark)
+    vec3 color1 = mix(vec3(0.137, 0.290, 0.541), vec3(0.04, 0.08, 0.16), u_darkmode); // Deep corporate blue (#234A8A) vs dark navy
+    vec3 color2 = mix(vec3(0.980, 0.973, 0.957), vec3(0.08, 0.10, 0.15), u_darkmode); // Warm white (#FAF8F4) vs dark background
+    vec3 accent = mix(vec3(0.290, 0.565, 0.886), vec3(0.10, 0.22, 0.45), u_darkmode); // Secondary blue (#4A90E2) vs deep accent blue
+
+    float mixFactor = smoothstep(-1.0, 1.0, noise);
+    vec3 finalColor = mix(color2, color1, mixFactor * 0.1);
+    finalColor = mix(finalColor, accent, mixFactor * 0.05);
+
+    gl_FragColor = vec4(finalColor, 1.0);
+}`;
+            function compileShader(type, src) {
+                const s = gl.createShader(type);
+                gl.shaderSource(s, src);
+                gl.compileShader(s);
+                return s;
+            }
+            const prog = gl.createProgram();
+            gl.attachShader(prog, compileShader(gl.VERTEX_SHADER, vs));
+            gl.attachShader(prog, compileShader(gl.FRAGMENT_SHADER, fs));
+            gl.linkProgram(prog);
+            gl.useProgram(prog);
+
+            const buf = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+            const posLoc = gl.getAttribLocation(prog, 'a_position');
+            gl.enableVertexAttribArray(posLoc);
+            gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+            const uTime = gl.getUniformLocation(prog, 'u_time');
+            const uRes = gl.getUniformLocation(prog, 'u_resolution');
+            const uDarkMode = gl.getUniformLocation(prog, 'u_darkmode');
+
+            function render(t) {
+                if (typeof ResizeObserver === 'undefined') syncSize();
+                gl.viewport(0, 0, canvas.width, canvas.height);
+                if (uTime) gl.uniform1f(uTime, t * 0.001);
+                if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+
+                const isDark = document.documentElement.classList.contains('dark') ? 1.0 : 0.0;
+                if (uDarkMode) gl.uniform1f(uDarkMode, isDark);
+
+                gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+                requestAnimationFrame(render);
+            }
+            requestAnimationFrame(render);
+        });
+    </script>
 </body></html>

@@ -1,6 +1,15 @@
 <!DOCTYPE html>
 
-<html lang="en"><head>
+<html class="light" lang="en"><head>
+<script>
+    if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.documentElement.classList.add('dark');
+        document.documentElement.classList.remove('light');
+    } else {
+        document.documentElement.classList.remove('dark');
+        document.documentElement.classList.add('light');
+    }
+</script>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
 <title>Dust Busters - Booking &amp; Contact</title>
@@ -168,74 +177,243 @@
         }
     </style>
 </head>
-<body class="antialiased min-h-screen flex flex-col pt-20">
-<!-- TopNavBar -->
-<nav class="fixed top-0 w-full z-50 bg-surface dark:bg-inverse-surface border-b border-outline-variant dark:border-outline">
+<body class="text-on-surface antialiased font-body-md min-h-screen flex flex-col pt-[72px] relative bg-transparent">
+<!-- Fixed Background Shader Container -->
+<div class="fixed inset-0 z-[-1] pointer-events-none" id="shader-background"></div>
+<!-- TopNavBar Component -->
+<header class="bg-surface/90 backdrop-blur-md dark:bg-inverse-surface/90 font-body-md text-body-md fixed top-0 w-full z-50 border-b border-outline-variant dark:border-outline shadow-none">
 <div class="flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4 max-w-7xl mx-auto">
-<div class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg font-bold text-primary dark:text-inverse-primary">
+<div class="font-headline-lg text-headline-lg font-bold text-primary dark:text-inverse-primary tracking-tight">
                 Dust Busters
             </div>
-<div class="hidden md:flex space-x-8 font-body-md text-body-md text-on-surface-variant dark:text-on-primary-container">
-<a class="hover:text-secondary transition-colors duration-200" href="index.html">Services</a>
-<a class="hover:text-secondary transition-colors duration-200" href="pricing.html">Pricing</a>
-<a class="hover:text-secondary transition-colors duration-200" href="index.html#about">About Us</a>
-</div>
-<div class="flex items-center space-x-4">
-<a class="font-body-md text-body-md bg-primary text-on-primary px-6 py-2 rounded-full hover:bg-surface-tint transition-colors hidden md:block" href="booking.html">
-                    Book Now
-                </a>
+<nav class="hidden md:flex gap-gutter items-center">
+<a class="text-on-surface-variant dark:text-inverse-on-surface hover:text-secondary transition-colors duration-200" href="index.html">Services</a>
+<a class="text-on-surface-variant dark:text-inverse-on-surface hover:text-secondary transition-colors duration-200" href="pricing.html">Pricing</a>
+<a class="text-on-surface-variant dark:text-inverse-on-surface hover:text-secondary transition-colors duration-200" href="index.html#about">About Us</a>
+</nav>
+<div class="flex items-center gap-gutter">
+<!-- Theme Toggle Button -->
+<button id="theme-toggle" class="text-primary dark:text-inverse-primary hover:bg-surface-variant dark:hover:bg-white/10 rounded-full p-2 focus:outline-none transition-colors" aria-label="Toggle Dark Mode">
+<span id="theme-toggle-dark-icon" class="material-symbols-outlined hidden text-2xl">dark_mode</span>
+<span id="theme-toggle-light-icon" class="material-symbols-outlined hidden text-2xl">light_mode</span>
+</button>
 <button aria-controls="mobile-menu" aria-expanded="false" aria-label="Toggle menu" class="md:hidden text-primary dark:text-inverse-primary" id="mobile-menu-button">
 <span class="material-symbols-outlined text-2xl">menu</span>
 </button>
 </div>
 </div>
 <div class="hidden md:hidden flex-col gap-1 px-margin-mobile pb-4 border-t border-outline-variant dark:border-outline" id="mobile-menu">
-<a class="py-3 text-on-surface-variant dark:text-on-primary-container hover:text-secondary transition-colors duration-200" href="index.html">Services</a>
-<a class="py-3 text-on-surface-variant dark:text-on-primary-container hover:text-secondary transition-colors duration-200" href="pricing.html">Pricing</a>
-<a class="py-3 text-on-surface-variant dark:text-on-primary-container hover:text-secondary transition-colors duration-200" href="index.html#about">About Us</a>
-<a class="mt-2 bg-primary text-on-primary text-center font-body-md text-body-md px-6 py-2 rounded-full" href="booking.html">Book Now</a>
+<a class="py-3 text-on-surface-variant dark:text-inverse-on-surface hover:text-secondary transition-colors duration-200" href="index.html">Services</a>
+<a class="py-3 text-on-surface-variant dark:text-inverse-on-surface hover:text-secondary transition-colors duration-200" href="pricing.html">Pricing</a>
+<a class="py-3 text-on-surface-variant dark:text-inverse-on-surface hover:text-secondary transition-colors duration-200" href="index.html#about">About Us</a>
 </div>
-</nav>
+</header>
 <script>
     (() => {
         const btn = document.getElementById('mobile-menu-button');
         const menu = document.getElementById('mobile-menu');
-        if (!btn || !menu) return;
-        btn.addEventListener('click', () => {
-            const isOpen = menu.classList.toggle('flex');
-            menu.classList.toggle('hidden');
-            btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
-        });
+        if (btn && menu) {
+            btn.addEventListener('click', () => {
+                const isOpen = menu.classList.toggle('flex');
+                menu.classList.toggle('hidden');
+                btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+            });
+        }
+
+        const themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
+        const themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
+        const themeToggleBtn = document.getElementById('theme-toggle');
+        if (themeToggleBtn && themeToggleDarkIcon && themeToggleLightIcon) {
+            if (document.documentElement.classList.contains('dark')) {
+                themeToggleLightIcon.classList.remove('hidden');
+            } else {
+                themeToggleDarkIcon.classList.remove('hidden');
+            }
+            themeToggleBtn.addEventListener('click', () => {
+                themeToggleDarkIcon.classList.toggle('hidden');
+                themeToggleLightIcon.classList.toggle('hidden');
+                if (localStorage.getItem('color-theme')) {
+                    if (localStorage.getItem('color-theme') === 'light') {
+                        document.documentElement.classList.add('dark');
+                        document.documentElement.classList.remove('light');
+                        localStorage.setItem('color-theme', 'dark');
+                    } else {
+                        document.documentElement.classList.remove('dark');
+                        document.documentElement.classList.add('light');
+                        localStorage.setItem('color-theme', 'light');
+                    }
+                } else {
+                    if (document.documentElement.classList.contains('dark')) {
+                        document.documentElement.classList.remove('dark');
+                        document.documentElement.classList.add('light');
+                        localStorage.setItem('color-theme', 'light');
+                    } else {
+                        document.documentElement.classList.add('dark');
+                        document.documentElement.classList.remove('light');
+                        localStorage.setItem('color-theme', 'dark');
+                    }
+                }
+            });
+        }
     })();
 </script>
 <script>
     document.addEventListener('DOMContentLoaded', () => {
+        // Form inputs
+        const nameInput = document.getElementById('booking-name');
+        const phoneInput = document.getElementById('booking-phone');
+        const areaInput = document.getElementById('booking-area');
         const confirmBtn = document.getElementById('confirm-booking-btn');
-        if (!confirmBtn) return;
-        confirmBtn.addEventListener('click', () => {
-            const name = document.getElementById('booking-name').value.trim();
-            const phone = document.getElementById('booking-phone').value.trim();
-            const area = document.getElementById('booking-area').value.trim();
-            const frequency = document.querySelector('input[name="frequency"]:checked')?.value || 'One-Time';
-            const serviceType = document.querySelector('input[name="service_type"]:checked')?.value || 'Standard Clean';
 
-            if (!name || !phone) {
-                alert('Please enter your name and phone number so we can confirm your booking.');
+        // Parse query parameters
+        const params = new URLSearchParams(window.location.search);
+        
+        // Size mapping
+        const sizeParam = params.get('size');
+        if (sizeParam) {
+            const sizeRadio = document.querySelector(`input[name="house_size"][value="${sizeParam}"]`);
+            if (sizeRadio) sizeRadio.checked = true;
+        }
+
+        // Service type mapping
+        const serviceParam = params.get('service');
+        if (serviceParam) {
+            if (serviceParam === 'deep-clean') {
+                const deepRadio = document.querySelector('input[name="service_type"][value="Deep Clean"]');
+                if (deepRadio) deepRadio.checked = true;
+            } else if (serviceParam === 'kitchen-bath-deep-clean') {
+                const check = document.getElementById('addon-kitchen-bath');
+                if (check) check.checked = true;
+            } else if (serviceParam === 'window') {
+                const check = document.getElementById('addon-window');
+                if (check) check.checked = true;
+            } else if (serviceParam === 'mop-sweep') {
+                const check = document.getElementById('addon-mop-sweep');
+                if (check) check.checked = true;
+            }
+        }
+
+        // Price elements
+        const summaryBase = document.getElementById('summary-base');
+        const summaryAddons = document.getElementById('summary-addons');
+        const summaryDiscount = document.getElementById('summary-discount');
+        const summaryDiscountPercent = document.getElementById('summary-discount-percent');
+        const summaryTotal = document.getElementById('summary-total');
+        const summaryFrequencyNote = document.getElementById('summary-frequency-note');
+        const customQuoteNotice = document.getElementById('custom-quote-notice');
+
+        function formatPrice(n) {
+            return 'KES ' + Math.round(n).toLocaleString('en-US');
+        }
+
+        function updatePrice() {
+            const sizeRadio = document.querySelector('input[name="house_size"]:checked');
+            const freqRadio = document.querySelector('input[name="frequency"]:checked');
+            const typeRadio = document.querySelector('input[name="service_type"]:checked');
+            const addonChecks = document.querySelectorAll('input[name="addons"]:checked');
+
+            if (!sizeRadio) return;
+
+            const sizeVal = sizeRadio.value;
+            const sizePrice = Number(sizeRadio.dataset.price);
+
+            if (sizeVal === 'custom') {
+                summaryBase.textContent = '--';
+                summaryAddons.textContent = '--';
+                summaryDiscount.textContent = '--';
+                summaryDiscountPercent.textContent = '0%';
+                summaryTotal.textContent = 'Custom Quote';
+                summaryFrequencyNote.textContent = 'tailored team';
+                customQuoteNotice.classList.remove('hidden');
                 return;
             }
 
-            const lines = [
-                'Hi, I would like to book a cleaning:',
-                `Name: ${name}`,
-                `Phone: ${phone}`,
-                area ? `Area: ${area}` : null,
-                `Frequency: ${frequency}`,
-                `Service: ${serviceType}`
-            ].filter(Boolean);
+            customQuoteNotice.classList.add('hidden');
+            summaryFrequencyNote.textContent = 'per clean';
 
-            const message = encodeURIComponent(lines.join('\n'));
-            window.open(`https://wa.me/254747802104?text=${message}`, '_blank', 'noopener,noreferrer');
-        });
+            // Calculate base: house size base price + service type premium
+            const typePremium = Number(typeRadio?.dataset.premium || 0);
+            const baseTotal = sizePrice + typePremium;
+            summaryBase.textContent = formatPrice(baseTotal);
+
+            // Calculate addons
+            let addonsTotal = 0;
+            addonChecks.forEach(cb => {
+                addonsTotal += Number(cb.dataset.price);
+            });
+            summaryAddons.textContent = formatPrice(addonsTotal);
+
+            // Subtotal
+            const subtotal = baseTotal + addonsTotal;
+
+            // Discount
+            const discountPercent = Number(freqRadio?.dataset.discount || 0);
+            summaryDiscountPercent.textContent = discountPercent + '%';
+            const discountVal = subtotal * (discountPercent / 100);
+            summaryDiscount.textContent = '- ' + formatPrice(discountVal);
+
+            // Total
+            const total = subtotal - discountVal;
+            summaryTotal.textContent = formatPrice(total);
+        }
+
+        // Add event listeners for price update
+        document.querySelectorAll('input[name="house_size"]').forEach(r => r.addEventListener('change', updatePrice));
+        document.querySelectorAll('input[name="frequency"]').forEach(r => r.addEventListener('change', updatePrice));
+        document.querySelectorAll('input[name="service_type"]').forEach(r => r.addEventListener('change', updatePrice));
+        document.querySelectorAll('input[name="addons"]').forEach(c => c.addEventListener('change', updatePrice));
+
+        // Initial calculation
+        updatePrice();
+
+        // Confirm booking action
+        if (confirmBtn) {
+            confirmBtn.addEventListener('click', () => {
+                const name = nameInput.value.trim();
+                const phone = phoneInput.value.trim();
+                const area = areaInput.value.trim();
+                
+                const sizeRadio = document.querySelector('input[name="house_size"]:checked');
+                const sizeLabel = sizeRadio ? sizeRadio.closest('label').querySelector('.font-semibold').textContent : '';
+                const sizeVal = sizeRadio ? sizeRadio.value : '';
+
+                const frequency = document.querySelector('input[name="frequency"]:checked')?.value || 'One-Time';
+                const serviceType = document.querySelector('input[name="service_type"]:checked')?.value || 'Standard Clean';
+
+                const addons = [];
+                document.querySelectorAll('input[name="addons"]:checked').forEach(cb => {
+                    const label = cb.closest('label').querySelector('.font-semibold').textContent;
+                    addons.push(label);
+                });
+
+                if (!name || !phone) {
+                    alert('Please enter your name and phone number so we can confirm your booking.');
+                    return;
+                }
+
+                let priceText = '';
+                if (sizeVal === 'custom') {
+                    priceText = 'Custom Quote (TBD)';
+                } else {
+                    priceText = summaryTotal.textContent + ' (per clean)';
+                }
+
+                const lines = [
+                    'Hi Dust Busters, I would like to book a cleaning:',
+                    `Name: ${name}`,
+                    `Phone: ${phone}`,
+                    area ? `Area: ${area}` : null,
+                    `House Size: ${sizeLabel}`,
+                    `Service: ${serviceType}`,
+                    `Frequency: ${frequency}`,
+                    addons.length > 0 ? `Add-ons: ${addons.join(', ')}` : null,
+                    `Estimated Price: ${priceText}`
+                ].filter(Boolean);
+
+                const message = encodeURIComponent(lines.join('\n'));
+                window.open(`https://wa.me/254747802104?text=${message}`, '_blank', 'noopener,noreferrer');
+            });
+        }
     });
 </script>
 <!-- Main Content -->
@@ -243,87 +421,183 @@
 <div class="w-full max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-gutter">
 <!-- Header Section -->
 <div class="lg:col-span-12 mb-8 text-center md:text-left">
-<h1 class="font-headline-xl text-headline-xl text-primary mb-4">Book Your Clean</h1>
-<p class="font-body-lg text-body-lg text-on-surface-variant max-w-2xl">Professional, high-trust cleaning services tailored to your schedule. Efficient, transparent, and reliable.</p>
+<h1 class="font-headline-xl text-headline-xl text-primary dark:text-inverse-primary mb-4">Book Your Clean</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant dark:text-surface-container-lowest/80 max-w-2xl">Professional, high-trust cleaning services tailored to your schedule. Efficient, transparent, and reliable.</p>
 </div>
 <!-- Booking Form -->
 <div class="lg:col-span-8">
-<div class="bg-surface-container-lowest rounded-xl border border-surface-container-highest p-6 md:p-8 shadow-sm">
+<div class="bg-surface-container-lowest dark:bg-inverse-surface/90 rounded-xl border border-surface-container-highest dark:border-outline p-6 md:p-8 shadow-sm">
 <form class="space-y-8">
 <!-- Contact Details -->
 <div>
-<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-4 border-b border-surface-container-highest pb-2">Contact Details</h2>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary dark:text-inverse-primary mb-4 border-b border-surface-container-highest dark:border-outline pb-2">Contact Details</h2>
 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
 <div>
-<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase tracking-wider">Full Name</label>
-<input class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-3 font-body-md text-on-surface focus:ring-2 focus:ring-secondary focus:border-secondary transition-all" id="booking-name" placeholder="Jane Doe" type="text"/>
+<label class="block font-label-sm text-label-sm text-on-surface-variant dark:text-inverse-primary/80 mb-2 uppercase tracking-wider">Full Name</label>
+<input class="w-full bg-surface dark:bg-[#0c1b35] border border-outline-variant dark:border-outline rounded-lg px-4 py-3 font-body-md text-on-surface dark:text-surface-container-lowest focus:ring-2 focus:ring-secondary focus:border-secondary transition-all" id="booking-name" placeholder="Jane Doe" type="text"/>
 </div>
 <div>
-<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase tracking-wider">Phone Number</label>
-<input class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-3 font-body-md text-on-surface focus:ring-2 focus:ring-secondary focus:border-secondary transition-all" id="booking-phone" placeholder="07XX XXX XXX" type="tel"/>
+<label class="block font-label-sm text-label-sm text-on-surface-variant dark:text-inverse-primary/80 mb-2 uppercase tracking-wider">Phone Number</label>
+<input class="w-full bg-surface dark:bg-[#0c1b35] border border-outline-variant dark:border-outline rounded-lg px-4 py-3 font-body-md text-on-surface dark:text-surface-container-lowest focus:ring-2 focus:ring-secondary focus:border-secondary transition-all" id="booking-phone" placeholder="07XX XXX XXX" type="tel"/>
 </div>
 <div class="md:col-span-2">
-<label class="block font-label-sm text-label-sm text-on-surface-variant mb-2 uppercase tracking-wider">Service Area / Estate</label>
-<input class="w-full bg-surface border border-outline-variant rounded-lg px-4 py-3 font-body-md text-on-surface focus:ring-2 focus:ring-secondary focus:border-secondary transition-all" id="booking-area" placeholder="e.g., Kilimani, Westlands" type="text"/>
+<label class="block font-label-sm text-label-sm text-on-surface-variant dark:text-inverse-primary/80 mb-2 uppercase tracking-wider">Service Area / Estate</label>
+<input class="w-full bg-surface dark:bg-[#0c1b35] border border-outline-variant dark:border-outline rounded-lg px-4 py-3 font-body-md text-on-surface dark:text-surface-container-lowest focus:ring-2 focus:ring-secondary focus:border-secondary transition-all" id="booking-area" placeholder="e.g., Kilimani, Westlands" type="text"/>
 </div>
 </div>
 </div>
 <!-- Service Details -->
 <div>
-<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-4 border-b border-surface-container-highest pb-2">Service Selection</h2>
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-primary dark:text-inverse-primary mb-4 border-b border-surface-container-highest dark:border-outline pb-2">Service Selection</h2>
+
+<!-- House Size Selection -->
+<div class="mb-6">
+<label class="block font-label-sm text-label-sm text-on-surface-variant dark:text-inverse-primary/80 mb-3 uppercase tracking-wider">House Size / Rooms</label>
+<div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4" id="house-size-group">
+<label class="cursor-pointer">
+<input checked="" class="peer sr-only" name="house_size" type="radio" value="bedsitter" data-price="2500"/>
+<div class="p-4 rounded-xl border border-outline-variant dark:border-outline bg-surface-container-lowest dark:bg-surface-container-highest/20 peer-checked:border-secondary peer-checked:ring-1 peer-checked:ring-secondary transition-all">
+<div class="flex justify-between items-center mb-1">
+<span class="font-body-md font-semibold text-primary dark:text-inverse-primary">Bedsitter / Studio</span>
+<span class="material-symbols-outlined text-outline-variant dark:text-inverse-primary/80 peer-checked:text-secondary text-xl">chair</span>
+</div>
+<p class="font-label-sm text-xs text-on-surface-variant dark:text-inverse-primary/70">KES 2,500 base rate</p>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="house_size" type="radio" value="1bed" data-price="3000"/>
+<div class="p-4 rounded-xl border border-outline-variant dark:border-outline bg-surface-container-lowest dark:bg-surface-container-highest/20 peer-checked:border-secondary peer-checked:ring-1 peer-checked:ring-secondary transition-all">
+<div class="flex justify-between items-center mb-1">
+<span class="font-body-md font-semibold text-primary dark:text-inverse-primary">1 Bedroom</span>
+<span class="material-symbols-outlined text-outline-variant dark:text-inverse-primary/80 peer-checked:text-secondary text-xl">bed</span>
+</div>
+<p class="font-label-sm text-xs text-on-surface-variant dark:text-inverse-primary/70">KES 3,000 base rate</p>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="house_size" type="radio" value="2bed" data-price="4000"/>
+<div class="p-4 rounded-xl border border-outline-variant dark:border-outline bg-surface-container-lowest dark:bg-surface-container-highest/20 peer-checked:border-secondary peer-checked:ring-1 peer-checked:ring-secondary transition-all">
+<div class="flex justify-between items-center mb-1">
+<span class="font-body-md font-semibold text-primary dark:text-inverse-primary">2 Bedroom</span>
+<span class="material-symbols-outlined text-outline-variant dark:text-inverse-primary/80 peer-checked:text-secondary text-xl">bed</span>
+</div>
+<p class="font-label-sm text-xs text-on-surface-variant dark:text-inverse-primary/70">KES 4,000 base rate</p>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="house_size" type="radio" value="3bed" data-price="5500"/>
+<div class="p-4 rounded-xl border border-outline-variant dark:border-outline bg-surface-container-lowest dark:bg-surface-container-highest/20 peer-checked:border-secondary peer-checked:ring-1 peer-checked:ring-secondary transition-all">
+<div class="flex justify-between items-center mb-1">
+<span class="font-body-md font-semibold text-primary dark:text-inverse-primary">3 Bedroom</span>
+<span class="material-symbols-outlined text-outline-variant dark:text-inverse-primary/80 peer-checked:text-secondary text-xl">meeting_room</span>
+</div>
+<p class="font-label-sm text-xs text-on-surface-variant dark:text-inverse-primary/70">KES 5,500 base rate</p>
+</div>
+</label>
+<label class="cursor-pointer">
+<input class="peer sr-only" name="house_size" type="radio" value="custom" data-price="0"/>
+<div class="p-4 rounded-xl border border-outline-variant dark:border-outline bg-surface-container-lowest dark:bg-surface-container-highest/20 peer-checked:border-secondary peer-checked:ring-1 peer-checked:ring-secondary transition-all">
+<div class="flex justify-between items-center mb-1">
+<span class="font-body-md font-semibold text-primary dark:text-inverse-primary">4+ Beds / Villa</span>
+<span class="material-symbols-outlined text-outline-variant dark:text-inverse-primary/80 peer-checked:text-secondary text-xl">home_work</span>
+</div>
+<p class="font-label-sm text-xs text-on-surface-variant dark:text-inverse-primary/70">Custom Quote</p>
+</div>
+</label>
+</div>
+</div>
+
 <!-- Frequency Chips -->
 <div class="mb-6">
-<label class="block font-label-sm text-label-sm text-on-surface-variant mb-3 uppercase tracking-wider">Cleaning Frequency</label>
+<label class="block font-label-sm text-label-sm text-on-surface-variant dark:text-inverse-primary/80 mb-3 uppercase tracking-wider">Cleaning Frequency</label>
 <div class="flex flex-wrap gap-3">
 <label class="cursor-pointer">
-<input checked="" class="peer sr-only" name="frequency" type="radio" value="One-Time"/>
-<div class="px-5 py-2.5 rounded-full border border-outline-variant bg-surface-container text-on-surface-variant font-body-md peer-checked:bg-secondary peer-checked:text-on-secondary peer-checked:border-secondary transition-all flex items-center gap-2">
-                                            One-Time
+<input checked="" class="peer sr-only" name="frequency" type="radio" value="One-Time" data-discount="0"/>
+<div class="px-5 py-2.5 rounded-full border border-outline-variant dark:border-outline bg-surface-container dark:bg-surface-container-highest/30 text-on-surface-variant dark:text-surface-container-lowest/80 font-body-md peer-checked:bg-secondary peer-checked:text-on-secondary peer-checked:border-secondary transition-all flex items-center gap-2">
+                                            One-Time (0% off)
                                         </div>
 </label>
 <label class="cursor-pointer">
-<input class="peer sr-only" name="frequency" type="radio" value="Weekly"/>
-<div class="px-5 py-2.5 rounded-full border border-outline-variant bg-surface-container text-on-surface-variant font-body-md peer-checked:bg-secondary peer-checked:text-on-secondary peer-checked:border-secondary transition-all flex items-center gap-2">
-                                            Weekly
+<input class="peer sr-only" name="frequency" type="radio" value="Weekly" data-discount="10"/>
+<div class="px-5 py-2.5 rounded-full border border-outline-variant dark:border-outline bg-surface-container dark:bg-surface-container-highest/30 text-on-surface-variant dark:text-surface-container-lowest/80 font-body-md peer-checked:bg-secondary peer-checked:text-on-secondary peer-checked:border-secondary transition-all flex items-center gap-2">
+                                            Weekly (10% off)
                                         </div>
 </label>
 <label class="cursor-pointer">
-<input class="peer sr-only" name="frequency" type="radio" value="Bi-Weekly"/>
-<div class="px-5 py-2.5 rounded-full border border-outline-variant bg-surface-container text-on-surface-variant font-body-md peer-checked:bg-secondary peer-checked:text-on-secondary peer-checked:border-secondary transition-all flex items-center gap-2">
-                                            Bi-Weekly
+<input class="peer sr-only" name="frequency" type="radio" value="Bi-Weekly" data-discount="5"/>
+<div class="px-5 py-2.5 rounded-full border border-outline-variant dark:border-outline bg-surface-container dark:bg-surface-container-highest/30 text-on-surface-variant dark:text-surface-container-lowest/80 font-body-md peer-checked:bg-secondary peer-checked:text-on-secondary peer-checked:border-secondary transition-all flex items-center gap-2">
+                                            Bi-Weekly (5% off)
                                         </div>
 </label>
 <label class="cursor-pointer">
-<input class="peer sr-only" name="frequency" type="radio" value="Monthly"/>
-<div class="px-5 py-2.5 rounded-full border border-outline-variant bg-surface-container text-on-surface-variant font-body-md peer-checked:bg-secondary peer-checked:text-on-secondary peer-checked:border-secondary transition-all flex items-center gap-2">
-                                            Monthly
+<input class="peer sr-only" name="frequency" type="radio" value="Monthly" data-discount="0"/>
+<div class="px-5 py-2.5 rounded-full border border-outline-variant dark:border-outline bg-surface-container dark:bg-surface-container-highest/30 text-on-surface-variant dark:text-surface-container-lowest/80 font-body-md peer-checked:bg-secondary peer-checked:text-on-secondary peer-checked:border-secondary transition-all flex items-center gap-2">
+                                            Monthly (0% off)
                                         </div>
 </label>
 </div>
 </div>
+
 <!-- Service Type -->
-<div>
-<label class="block font-label-sm text-label-sm text-on-surface-variant mb-3 uppercase tracking-wider">Service Type</label>
+<div class="mb-6">
+<label class="block font-label-sm text-label-sm text-on-surface-variant dark:text-inverse-primary/80 mb-3 uppercase tracking-wider">Service Type</label>
 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
 <label class="cursor-pointer">
-<input checked="" class="peer sr-only" name="service_type" type="radio" value="Standard Clean"/>
-<div class="p-4 rounded-xl border border-outline-variant bg-surface-container-lowest peer-checked:border-secondary peer-checked:ring-1 peer-checked:ring-secondary transition-all">
+<input checked="" class="peer sr-only" name="service_type" type="radio" value="Standard Clean" data-premium="0"/>
+<div class="p-4 rounded-xl border border-outline-variant dark:border-outline bg-surface-container-lowest dark:bg-surface-container-highest/20 peer-checked:border-secondary peer-checked:ring-1 peer-checked:ring-secondary transition-all">
 <div class="flex justify-between items-center mb-2">
-<span class="font-body-md font-semibold text-primary">Standard Clean</span>
-<span class="material-symbols-outlined text-outline-variant peer-checked:text-secondary">cleaning_services</span>
+<span class="font-body-md font-semibold text-primary dark:text-inverse-primary">Standard Clean</span>
+<span class="material-symbols-outlined text-outline-variant dark:text-inverse-primary/80 peer-checked:text-secondary text-xl">cleaning_services</span>
 </div>
-<p class="font-body-md text-sm text-on-surface-variant">Regular upkeep and general cleaning.</p>
+<p class="font-body-md text-sm text-on-surface-variant dark:text-surface-container-lowest/80">Regular upkeep and general cleaning.</p>
 </div>
 </label>
 <label class="cursor-pointer">
-<input class="peer sr-only" name="service_type" type="radio" value="Deep Clean"/>
-<div class="p-4 rounded-xl border border-outline-variant bg-surface-container-lowest peer-checked:border-secondary peer-checked:ring-1 peer-checked:ring-secondary transition-all">
+<input class="peer sr-only" name="service_type" type="radio" value="Deep Clean" data-premium="1000"/>
+<div class="p-4 rounded-xl border border-outline-variant dark:border-outline bg-surface-container-lowest dark:bg-surface-container-highest/20 peer-checked:border-secondary peer-checked:ring-1 peer-checked:ring-secondary transition-all">
 <div class="flex justify-between items-center mb-2">
-<span class="font-body-md font-semibold text-primary">Deep Clean</span>
-<span class="material-symbols-outlined text-outline-variant peer-checked:text-secondary">mop</span>
+<span class="font-body-md font-semibold text-primary dark:text-inverse-primary">Deep Clean</span>
+<span class="material-symbols-outlined text-outline-variant dark:text-inverse-primary/80 peer-checked:text-secondary text-xl">mop</span>
 </div>
-<p class="font-body-md text-sm text-on-surface-variant">Thorough top-to-bottom cleaning.</p>
+<p class="font-body-md text-sm text-on-surface-variant dark:text-surface-container-lowest/80">Thorough top-to-bottom cleaning (+ KES 1,000).</p>
 </div>
+</label>
+</div>
+</div>
+
+<!-- Specialized Services Add-ons -->
+<div class="mb-6">
+<label class="block font-label-sm text-label-sm text-on-surface-variant dark:text-inverse-primary/80 mb-3 uppercase tracking-wider">Add-ons / Specialized Services</label>
+<div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+<label class="cursor-pointer flex items-center justify-between p-4 rounded-xl border border-outline-variant dark:border-outline bg-surface-container-lowest dark:bg-surface-container-highest/20 hover:bg-surface-container/50 dark:hover:bg-surface-container-highest/30 transition-all select-none">
+    <div class="flex items-center gap-3">
+        <input class="rounded text-secondary focus:ring-secondary border-outline-variant dark:border-outline w-5 h-5" type="checkbox" id="addon-kitchen-bath" name="addons" value="kitchen-bath" data-price="2000"/>
+        <div>
+            <span class="font-body-md font-semibold text-primary dark:text-inverse-primary block">Kitchen & Bath Deep Clean</span>
+            <span class="font-label-sm text-xs text-on-surface-variant dark:text-inverse-primary/70">KES 2,000 deep scrub</span>
+        </div>
+    </div>
+    <span class="material-symbols-outlined text-outline-variant dark:text-inverse-primary/80 text-xl">countertops</span>
+</label>
+<label class="cursor-pointer flex items-center justify-between p-4 rounded-xl border border-outline-variant dark:border-outline bg-surface-container-lowest dark:bg-surface-container-highest/20 hover:bg-surface-container/50 dark:hover:bg-surface-container-highest/30 transition-all select-none">
+    <div class="flex items-center gap-3">
+        <input class="rounded text-secondary focus:ring-secondary border-outline-variant dark:border-outline w-5 h-5" type="checkbox" id="addon-window" name="addons" value="window" data-price="1500"/>
+        <div>
+            <span class="font-body-md font-semibold text-primary dark:text-inverse-primary block">Window Cleaning</span>
+            <span class="font-label-sm text-xs text-on-surface-variant dark:text-inverse-primary/70">KES 1,500 standard pack</span>
+        </div>
+    </div>
+    <span class="material-symbols-outlined text-outline-variant dark:text-inverse-primary/80 text-xl">window</span>
+</label>
+<label class="cursor-pointer flex items-center justify-between p-4 rounded-xl border border-outline-variant dark:border-outline bg-surface-container-lowest dark:bg-surface-container-highest/20 hover:bg-surface-container/50 dark:hover:bg-surface-container-highest/30 transition-all select-none">
+    <div class="flex items-center gap-3">
+        <input class="rounded text-secondary focus:ring-secondary border-outline-variant dark:border-outline w-5 h-5" type="checkbox" id="addon-mop-sweep" name="addons" value="mop-sweep" data-price="2500"/>
+        <div>
+            <span class="font-body-md font-semibold text-primary dark:text-inverse-primary block">Mop & Sweep Floor Care</span>
+            <span class="font-label-sm text-xs text-on-surface-variant dark:text-inverse-primary/70">KES 2,500 flat rate care</span>
+        </div>
+    </div>
+    <span class="material-symbols-outlined text-outline-variant dark:text-inverse-primary/80 text-xl">mop</span>
 </label>
 </div>
 </div>
@@ -340,14 +614,48 @@
 </div>
 <!-- Contact Information Sidebar -->
 <div class="lg:col-span-4 space-y-6">
+<!-- Live Price Summary Card -->
+<div class="bg-surface-container-lowest dark:bg-inverse-surface rounded-xl border border-primary/20 dark:border-outline p-6 shadow-md flex flex-col relative overflow-hidden" id="price-summary-card">
+    <div class="absolute top-0 left-0 w-full h-1.5 bg-primary"></div>
+    <h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary dark:text-inverse-primary mb-4 flex items-center gap-2">
+        <span class="material-symbols-outlined text-[20px]">receipt_long</span>
+        Estimated Price
+    </h3>
+    <div class="space-y-3 font-body-md text-body-md text-on-surface-variant dark:text-inverse-primary/80">
+        <div class="flex justify-between">
+            <span>Base Rate:</span>
+            <span class="font-semibold text-primary dark:text-inverse-primary" id="summary-base">KES 2,500</span>
+        </div>
+        <div class="flex justify-between" id="summary-addon-row">
+            <span>Add-ons:</span>
+            <span class="font-semibold text-primary dark:text-inverse-primary" id="summary-addons">KES 0</span>
+        </div>
+        <div class="flex justify-between" id="summary-discount-row">
+            <span>Discount (<span id="summary-discount-percent">0%</span>):</span>
+            <span class="font-semibold text-[#0D9B57] dark:text-[#7FD1AC]" id="summary-discount">- KES 0</span>
+        </div>
+        <div class="border-t border-outline-variant dark:border-outline pt-3 flex justify-between items-baseline">
+            <span class="font-bold text-primary dark:text-inverse-primary">Total:</span>
+            <div class="text-right">
+                <span class="font-price-display text-price-display text-primary dark:text-inverse-primary" id="summary-total">KES 2,500</span>
+                <span class="block text-xs text-on-surface-variant dark:text-inverse-primary/60" id="summary-frequency-note">per clean</span>
+            </div>
+        </div>
+    </div>
+    
+    <div id="custom-quote-notice" class="hidden mt-4 p-3 bg-primary-fixed dark:bg-inverse-surface rounded-lg text-sm text-on-primary-fixed dark:text-inverse-primary">
+        <p class="font-semibold mb-1">Large Property Custom Quote</p>
+        <p class="text-xs">Since you selected a 4+ Bed/Villa, we will contact you directly to provide a customized quote based on your specific requirements.</p>
+    </div>
+</div>
 <!-- Direct Contact Card -->
-<div class="bg-surface-container-lowest rounded-xl border border-surface-container-highest p-6 shadow-sm flex flex-col items-center text-center">
-<div class="w-16 h-16 bg-primary-fixed rounded-full flex items-center justify-center mb-4 text-on-primary-fixed">
+<div class="bg-surface-container-lowest dark:bg-inverse-surface/90 rounded-xl border border-surface-container-highest dark:border-outline p-6 shadow-sm flex flex-col items-center text-center">
+<div class="w-16 h-16 bg-primary-fixed dark:bg-surface-container-highest/20 rounded-full flex items-center justify-center mb-4 text-on-primary-fixed dark:text-inverse-primary">
 <span class="material-symbols-outlined text-3xl" data-icon="support_agent">support_agent</span>
 </div>
-<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary mb-2">Need Help?</h3>
-<p class="font-body-md text-body-md text-on-surface-variant mb-6">Call our support team directly for immediate assistance or custom requests.</p>
-<a class="font-price-display text-price-display text-primary mb-6 hover:text-secondary transition-colors" href="tel:+254747802104">
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile text-primary dark:text-inverse-primary mb-2">Need Help?</h3>
+<p class="font-body-md text-body-md text-on-surface-variant dark:text-surface-container-lowest/80 mb-6">Call our support team directly for immediate assistance or custom requests.</p>
+<a class="font-price-display text-price-display text-primary dark:text-inverse-primary mb-6 hover:text-secondary dark:hover:text-inverse-primary transition-colors" href="tel:+254747802104">
                         +254 747 802 104
                     </a>
 <!-- WhatsApp Button -->
@@ -357,26 +665,26 @@
                     </a>
 </div>
 <!-- Trust Indicators -->
-<div class="bg-surface-container-low rounded-xl p-6 space-y-4">
+<div class="bg-surface-container-low dark:bg-inverse-surface/80 border border-transparent dark:border-outline rounded-xl p-6 space-y-4">
 <div class="flex items-start gap-4">
-<span class="material-symbols-outlined text-on-tertiary-container" data-icon="verified_user">verified_user</span>
+<span class="material-symbols-outlined text-on-tertiary-container dark:text-inverse-primary" data-icon="verified_user">verified_user</span>
 <div>
-<h4 class="font-body-md font-semibold text-primary">Satisfaction Guaranteed</h4>
-<p class="font-body-md text-sm text-on-surface-variant">We don't leave until you are completely satisfied with our work.</p>
-</div>
-</div>
-<div class="flex items-start gap-4">
-<span class="material-symbols-outlined text-on-tertiary-container" data-icon="directions_car">directions_car</span>
-<div>
-<h4 class="font-body-md font-semibold text-primary">No Hidden Fees</h4>
-<p class="font-body-md text-sm text-on-surface-variant">Transport and basic cleaning supplies are included in all our rates.</p>
+<h4 class="font-body-md font-semibold text-primary dark:text-inverse-primary">Satisfaction Guaranteed</h4>
+<p class="font-body-md text-sm text-on-surface-variant dark:text-surface-container-lowest/80">We don't leave until you are completely satisfied with our work.</p>
 </div>
 </div>
 <div class="flex items-start gap-4">
-<span class="material-symbols-outlined text-on-tertiary-container" data-icon="schedule">schedule</span>
+<span class="material-symbols-outlined text-on-tertiary-container dark:text-inverse-primary" data-icon="directions_car">directions_car</span>
 <div>
-<h4 class="font-body-md font-semibold text-primary">Reliable Scheduling</h4>
-<p class="font-body-md text-sm text-on-surface-variant">We arrive on time, every time, respecting your busy schedule.</p>
+<h4 class="font-body-md font-semibold text-primary dark:text-inverse-primary">No Hidden Fees</h4>
+<p class="font-body-md text-sm text-on-surface-variant dark:text-surface-container-lowest/80">Transport and basic cleaning supplies are included in all our rates.</p>
+</div>
+</div>
+<div class="flex items-start gap-4">
+<span class="material-symbols-outlined text-on-tertiary-container dark:text-inverse-primary" data-icon="schedule">schedule</span>
+<div>
+<h4 class="font-body-md font-semibold text-primary dark:text-inverse-primary">Reliable Scheduling</h4>
+<p class="font-body-md text-sm text-on-surface-variant dark:text-surface-container-lowest/80">We arrive on time, every time, respecting your busy schedule.</p>
 </div>
 </div>
 </div>
@@ -384,7 +692,7 @@
 </div>
 </main>
 <!-- Footer -->
-<footer class="w-full py-section-gap px-margin-mobile md:px-margin-desktop bg-inverse-surface dark:bg-surface-container-highest">
+<footer class="w-full py-section-gap px-margin-mobile md:px-margin-desktop bg-inverse-surface">
 <div class="grid grid-cols-1 md:grid-cols-4 gap-gutter max-w-7xl mx-auto">
 <div class="md:col-span-1">
 <div class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-surface mb-4">
@@ -412,4 +720,98 @@
             </div>
 </div>
 </footer>
+<!-- Background Shader Setup -->
+<script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const bgContainer = document.getElementById('shader-background');
+            const canvas = document.createElement('canvas');
+            canvas.style.display = 'block';
+            canvas.style.width = '100%';
+            canvas.style.height = '100%';
+            bgContainer.appendChild(canvas);
+
+            function syncSize() {
+                const w = bgContainer.clientWidth || window.innerWidth;
+                const h = bgContainer.clientHeight || window.innerHeight;
+                if (canvas.width !== w || canvas.height !== h) {
+                    canvas.width = w;
+                    canvas.height = h;
+                }
+            }
+            if (typeof ResizeObserver !== 'undefined') {
+                new ResizeObserver(syncSize).observe(bgContainer);
+            }
+            syncSize();
+
+            const gl = canvas.getContext('webgl') || canvas.getContext('experimental-webgl');
+            if (!gl) return;
+
+            const vs = `attribute vec2 a_position;
+varying vec2 v_texCoord;
+void main() {
+  v_texCoord = a_position * 0.5 + 0.5;
+  gl_Position = vec4(a_position, 0.0, 1.0);
+}`;
+            const fs = `precision highp float;
+varying vec2 v_texCoord;
+uniform float u_time;
+uniform vec2 u_resolution;
+uniform float u_darkmode;
+
+void main() {
+    vec2 uv = v_texCoord;
+
+    // Create a fluid, organic movement
+    float noise = sin(uv.x * 3.0 + u_time * 0.5) * cos(uv.y * 2.0 - u_time * 0.3);
+    noise += sin(uv.y * 5.0 + u_time * 0.8) * 0.2;
+
+    // Mix color palettes depending on u_darkmode (Kenya Power Palette in light, dark navy/grey in dark)
+    vec3 color1 = mix(vec3(0.137, 0.290, 0.541), vec3(0.04, 0.08, 0.16), u_darkmode); // Deep corporate blue (#234A8A) vs dark navy
+    vec3 color2 = mix(vec3(0.980, 0.973, 0.957), vec3(0.08, 0.10, 0.15), u_darkmode); // Warm white (#FAF8F4) vs dark background
+    vec3 accent = mix(vec3(0.290, 0.565, 0.886), vec3(0.10, 0.22, 0.45), u_darkmode); // Secondary blue (#4A90E2) vs deep accent blue
+
+    float mixFactor = smoothstep(-1.0, 1.0, noise);
+    vec3 finalColor = mix(color2, color1, mixFactor * 0.1);
+    finalColor = mix(finalColor, accent, mixFactor * 0.05);
+
+    gl_FragColor = vec4(finalColor, 1.0);
+}`;
+            function compileShader(type, src) {
+                const s = gl.createShader(type);
+                gl.shaderSource(s, src);
+                gl.compileShader(s);
+                return s;
+            }
+            const prog = gl.createProgram();
+            gl.attachShader(prog, compileShader(gl.VERTEX_SHADER, vs));
+            gl.attachShader(prog, compileShader(gl.FRAGMENT_SHADER, fs));
+            gl.linkProgram(prog);
+            gl.useProgram(prog);
+
+            const buf = gl.createBuffer();
+            gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+            gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 1, -1, -1, 1, 1, 1]), gl.STATIC_DRAW);
+            const posLoc = gl.getAttribLocation(prog, 'a_position');
+            gl.enableVertexAttribArray(posLoc);
+            gl.vertexAttribPointer(posLoc, 2, gl.FLOAT, false, 0, 0);
+
+            const uTime = gl.getUniformLocation(prog, 'u_time');
+            const uRes = gl.getUniformLocation(prog, 'u_resolution');
+            const uDarkMode = gl.getUniformLocation(prog, 'u_darkmode');
+
+            function render(t) {
+                if (typeof ResizeObserver === 'undefined') syncSize();
+                gl.viewport(0, 0, canvas.width, canvas.height);
+                if (uTime) gl.uniform1f(uTime, t * 0.001);
+                if (uRes) gl.uniform2f(uRes, canvas.width, canvas.height);
+
+                const isDark = document.documentElement.classList.contains('dark') ? 1.0 : 0.0;
+                if (uDarkMode) gl.uniform1f(uDarkMode, isDark);
+
+                gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+                requestAnimationFrame(render);
+            }
+            requestAnimationFrame(render);
+        });
+    </script>
 </body></html>
